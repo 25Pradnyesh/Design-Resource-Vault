@@ -1,10 +1,13 @@
 "use client";
 
 import React, { useState } from "react";
-import { Search, Sparkles, Layers, ArrowRight, Plus, Terminal } from "lucide-react";
+import { Search, ArrowLeft, ArrowRight, ArrowUpRight, Maximize2, Terminal } from "lucide-react";
 import { useUI } from "@/lib/ui-context";
 import { useResources } from "@/lib/resource-context";
-import { categories, CATEGORY_GROUPS } from "@/data/categories";
+import { getFeaturedResources } from "@/lib/search";
+import { ResourcePreview } from "@/components/resource-card/resource-preview";
+import { getDomainFromUrl } from "@/lib/utils";
+import { categoryMap } from "@/data/categories";
 
 interface ArchiveHeroProps {
   onSearchChange?: (q: string) => void;
@@ -19,9 +22,14 @@ export function ArchiveHero({
   onCategorySelect,
   selectedCategory,
 }: ArchiveHeroProps) {
-  const { setCommandMenuOpen, setAddResourceOpen } = useUI();
+  const { setCommandMenuOpen, setInspectResourceId } = useUI();
   const { resources } = useResources();
   const [localQuery, setLocalQuery] = useState(activeQuery);
+  const [spotlightIndex, setSpotlightIndex] = useState(0);
+
+  const featuredList = getFeaturedResources(resources, 6);
+  const activeSpotlight =
+    featuredList.length > 0 ? featuredList[spotlightIndex % featuredList.length] : resources[0];
 
   const handleSearchSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -31,170 +39,216 @@ export function ArchiveHero({
   };
 
   const curatedFeaturedCats = [
-    { id: "ui-web-inspiration", label: "UI / Web Inspiration" },
+    { id: "ui-web-inspiration", label: "UI & Web" },
     { id: "3d-interactive-web", label: "3D & WebGL" },
-    { id: "animation-motion-tools", label: "Motion & Animation" },
-    { id: "ui-components", label: "UI Components" },
+    { id: "animation-motion-tools", label: "Motion" },
+    { id: "ui-components", label: "Components" },
     { id: "color-typography", label: "Typography" },
-    { id: "ai-design-vibe-coding", label: "AI & Vibe Coding" },
+    { id: "ai-design-vibe-coding", label: "AI & Code" },
     { id: "award-winning-experimental", label: "Experimental" },
   ];
 
   return (
-    <section className="relative w-full bg-[#FFFFFF] border-b border-slate-200 pt-10 sm:pt-14 pb-10 sm:pb-12 px-4 sm:px-8 lg:px-12 font-sans select-none overflow-hidden">
-      {/* Architectural Fine Grid & Technical Watermark */}
-      <div className="absolute inset-0 architectural-grid opacity-30 pointer-events-none -z-0" />
-
-      <div className="relative z-10 mx-auto max-w-7xl">
-        <div className="space-y-8">
-
-          {/* Eyebrow & Live Archive Ledger Status */}
-          <div className="flex flex-wrap items-center justify-between gap-3 text-xs font-mono">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-900 text-white font-bold text-[11px] shadow-xs">
-              <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
-              <span>ARCHIVAL REFERENCE SYSTEM // V2.0</span>
+    <section className="w-full bg-[var(--background)] border-b border-[var(--border-default)] py-10 sm:py-14 lg:py-16 px-4 sm:px-6 lg:px-8 font-sans">
+      <div className="mx-auto max-w-[1440px]">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+          {/* Left Column: Editorial Headline, Search & Quick Taxonomy */}
+          <div className="lg:col-span-7 space-y-6">
+            <div className="flex items-center gap-3 text-xs font-mono text-[var(--text-muted)]">
+              <span>{resources.length} curated references</span>
+              <span>·</span>
+              <span>22 design taxonomies</span>
             </div>
 
-            <div className="hidden sm:flex items-center gap-4 text-slate-500 text-[11px]">
-              <span>CURATED FOR CREATIVE TECHNOLOGISTS & DESIGNERS</span>
-              <span className="text-slate-300">•</span>
-              <span className="text-blue-600 font-bold">{resources.length} VERIFIED SPECIMENS</span>
+            <div className="space-y-4">
+              <h1 className="text-4xl sm:text-5xl lg:text-[56px] font-medium tracking-[-0.025em] text-[var(--text-primary)] leading-[1.06]">
+                Curated design references, indexed for daily work
+              </h1>
+
+              <p className="text-base sm:text-lg text-[var(--text-secondary)] max-w-xl leading-relaxed">
+                A searchable visual archive of UI systems, motion libraries, typography tools, and interactive web benchmarks.
+              </p>
             </div>
-          </div>
 
-          {/* Master Typographic Statement */}
-          <div className="max-w-4xl space-y-3">
-            <h1 className="text-3xl sm:text-5xl lg:text-[54px] font-black tracking-tight text-slate-900 font-display leading-[1.05] uppercase">
-              The Permanent Visual Memory <br />
-              <span className="text-blue-600">Of The Design Internet</span>
-            </h1>
+            {/* Search Input */}
+            <div className="max-w-2xl">
+              <form
+                onSubmit={handleSearchSubmit}
+                className="flex items-center w-full rounded-xl border border-[var(--border-strong)] bg-[var(--surface-elevated)] p-1.5 focus-within:border-[var(--accent)] focus-within:ring-2 focus-within:ring-[var(--ring)] transition-colors duration-150 shadow-[var(--card-shadow)]"
+              >
+                <div className="flex items-center pl-3 text-[var(--text-muted)]">
+                  <Search className="h-4 w-4" strokeWidth={1.5} />
+                </div>
 
-            <p className="text-sm sm:text-base text-slate-600 font-normal max-w-2xl leading-relaxed">
-              Handpicked visual references, design systems, UI components, motion patterns, WebGL shaders, and creative tools for digital craftspeople.
-            </p>
-          </div>
+                <input
+                  type="text"
+                  value={localQuery}
+                  onChange={(e) => {
+                    setLocalQuery(e.target.value);
+                    if (onSearchChange) onSearchChange(e.target.value);
+                  }}
+                  placeholder="Search resources, tools, or stacks"
+                  className="w-full px-3 py-2 text-sm font-sans text-[var(--text-primary)] placeholder:text-[var(--text-muted)] outline-none bg-transparent"
+                />
 
-          {/* Interactive In-Hero Search Bar */}
-          <div className="max-w-3xl">
-            <form
-              onSubmit={handleSearchSubmit}
-              className="relative flex items-center w-full rounded-2xl border-2 border-slate-900 bg-white p-1.5 shadow-[0_8px_30px_rgb(0,0,0,0.06)] focus-within:border-blue-600 transition-colors"
-            >
-              <div className="flex items-center pl-3 text-slate-400">
-                <Search className="h-5 w-5 text-blue-600" />
+                <div className="flex items-center gap-1.5 shrink-0">
+                  <button
+                    type="button"
+                    onClick={() => setCommandMenuOpen(true)}
+                    className="hidden sm:inline-flex h-8 items-center gap-1.5 px-2.5 rounded-lg bg-[var(--surface-muted)] border border-[var(--border)] font-mono text-xs text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:border-[var(--border-strong)] transition-colors cursor-pointer"
+                    title="Open command search"
+                  >
+                    <Terminal className="h-3.5 w-3.5 text-[var(--text-muted)]" strokeWidth={1.5} />
+                    <span>⌘K</span>
+                  </button>
+
+                  <button
+                    type="submit"
+                    className="h-9 px-4 rounded-lg bg-[var(--text-primary)] hover:bg-[var(--accent)] text-[var(--surface)] font-sans text-sm font-medium transition-colors duration-150 active:scale-[0.98] cursor-pointer"
+                  >
+                    Search
+                  </button>
+                </div>
+              </form>
+            </div>
+
+            {/* Quick Taxonomy Filter Strip */}
+            <div className="space-y-2.5 pt-1">
+              <div className="flex items-center justify-between text-xs text-[var(--text-muted)]">
+                <span>Quick filter</span>
+                <a
+                  href="#categories"
+                  className="text-[var(--accent)] hover:underline font-medium"
+                >
+                  All 22 categories ↓
+                </a>
               </div>
 
-              <input
-                type="text"
-                value={localQuery}
-                onChange={(e) => {
-                  setLocalQuery(e.target.value);
-                  if (onSearchChange) onSearchChange(e.target.value);
-                }}
-                placeholder="Search resources, technologies (WebGL, Three.js, React), styles, or keywords..."
-                className="w-full px-3 py-2 text-xs sm:text-sm font-sans text-slate-900 placeholder:text-slate-400 outline-none bg-transparent"
-              />
-
-              <div className="flex items-center gap-1.5 pr-1 shrink-0">
+              <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
                 <button
                   type="button"
-                  onClick={() => setCommandMenuOpen(true)}
-                  className="hidden sm:inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-slate-100 border border-slate-200 font-mono text-[11px] font-bold text-slate-600 hover:bg-slate-200 transition-colors cursor-pointer"
-                  title="Open Spotlight Command Menu"
+                  onClick={() => onCategorySelect && onCategorySelect("")}
+                  className={`h-8 px-3 rounded-lg text-xs font-medium whitespace-nowrap transition-colors duration-150 cursor-pointer border ${
+                    !selectedCategory
+                      ? "bg-[var(--text-primary)] text-[var(--surface)] border-[var(--text-primary)]"
+                      : "bg-[var(--surface)] text-[var(--text-secondary)] border-[var(--border-default)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]"
+                  }`}
                 >
-                  <Terminal className="h-3 w-3 text-slate-500" />
-                  <span>⌘K</span>
+                  All ({resources.length})
                 </button>
+
+                {curatedFeaturedCats.map((cat) => {
+                  const isSelected = selectedCategory === cat.id;
+                  return (
+                    <button
+                      key={cat.id}
+                      type="button"
+                      onClick={() => onCategorySelect && onCategorySelect(isSelected ? "" : cat.id)}
+                      className={`h-8 px-3 rounded-lg text-xs font-medium whitespace-nowrap transition-colors duration-150 cursor-pointer border ${
+                        isSelected
+                          ? "bg-[var(--accent)] text-white border-[var(--accent)]"
+                          : "bg-[var(--surface)] text-[var(--text-secondary)] border-[var(--border-default)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]"
+                      }`}
+                    >
+                      {cat.label}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          </div>
+
+          {/* Right Column: Live Featured Specimen Stage */}
+          {activeSpotlight && (
+            <div className="lg:col-span-5">
+              <div className="rounded-2xl border border-[var(--border-default)] bg-[var(--surface)] p-4 sm:p-5 shadow-[var(--card-shadow)] space-y-4">
+                <div className="flex items-center justify-between text-xs font-mono text-[var(--text-muted)]">
+                  <div className="flex items-center gap-2">
+                    <span className="text-[var(--accent)] font-medium tabular-nums">
+                      {String((spotlightIndex % featuredList.length) + 1).padStart(2, "0")}
+                    </span>
+                    <span>/</span>
+                    <span className="tabular-nums">
+                      {String(featuredList.length || 1).padStart(2, "0")}
+                    </span>
+                    <span className="text-[var(--text-secondary)] font-sans font-medium ml-1">
+                      Featured specimen
+                    </span>
+                  </div>
+
+                  {featuredList.length > 1 && (
+                    <div className="flex items-center gap-1">
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setSpotlightIndex((i) => (i - 1 + featuredList.length) % featuredList.length)
+                        }
+                        className="flex h-7 w-7 items-center justify-center rounded-md border border-[var(--border-default)] bg-[var(--background)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:border-[var(--border-strong)] transition-colors cursor-pointer"
+                        aria-label="Previous featured specimen"
+                      >
+                        <ArrowLeft className="h-3.5 w-3.5" strokeWidth={1.5} />
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setSpotlightIndex((i) => (i + 1) % featuredList.length)}
+                        className="flex h-7 w-7 items-center justify-center rounded-md border border-[var(--border-default)] bg-[var(--background)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:border-[var(--border-strong)] transition-colors cursor-pointer"
+                        aria-label="Next featured specimen"
+                      >
+                        <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
+                      </button>
+                    </div>
+                  )}
+                </div>
 
                 <button
-                  type="submit"
-                  className="px-4 py-2 rounded-xl bg-slate-900 hover:bg-blue-600 text-white font-sans text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer shadow-xs"
+                  type="button"
+                  onClick={() => setInspectResourceId(activeSpotlight.id)}
+                  className="w-full block text-left cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] rounded-lg"
                 >
-                  EXPLORE
+                  <ResourcePreview resource={activeSpotlight} />
                 </button>
-              </div>
-            </form>
-          </div>
 
-          {/* Horizontal Quick-Filter Category Ribbon */}
-          <div className="space-y-2 pt-1">
-            <div className="flex items-center justify-between text-xs font-mono text-slate-500">
-              <span className="font-bold uppercase tracking-wider text-[10.5px]">QUICK TAXONOMY FILTER:</span>
-              <a href="#categories" className="text-blue-600 hover:underline text-[11px]">
-                View all 22 categories ↓
-              </a>
-            </div>
+                <div className="space-y-2">
+                  <div className="flex items-start justify-between gap-3">
+                    <div className="min-w-0">
+                      <h2 className="text-base font-medium text-[var(--text-primary)] truncate">
+                        {activeSpotlight.name}
+                      </h2>
+                      <p className="font-mono text-xs text-[var(--text-muted)] truncate">
+                        {getDomainFromUrl(activeSpotlight.url)} ·{" "}
+                        {categoryMap[activeSpotlight.categories[0]]?.name || "Archive"}
+                      </p>
+                    </div>
+                  </div>
 
-            <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
-              <button
-                type="button"
-                onClick={() => onCategorySelect && onCategorySelect("")}
-                className={`px-3 py-1.5 rounded-lg font-mono text-xs font-bold whitespace-nowrap transition-all cursor-pointer border ${!selectedCategory
-                    ? "bg-slate-900 text-white border-slate-900 shadow-2xs"
-                    : "bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100"
-                  }`}
-              >
-                ALL ({resources.length})
-              </button>
+                  <p className="text-sm text-[var(--text-secondary)] line-clamp-2 leading-relaxed">
+                    {activeSpotlight.description}
+                  </p>
+                </div>
 
-              {curatedFeaturedCats.map((cat) => {
-                const isSelected = selectedCategory === cat.id;
-                return (
+                <div className="flex items-center justify-between pt-3 border-t border-[var(--border)]">
                   <button
-                    key={cat.id}
                     type="button"
-                    onClick={() => onCategorySelect && onCategorySelect(isSelected ? "" : cat.id)}
-                    className={`px-3 py-1.5 rounded-lg font-mono text-xs font-semibold whitespace-nowrap transition-all cursor-pointer border ${isSelected
-                        ? "bg-blue-600 text-white border-blue-600 shadow-2xs"
-                        : "bg-white text-slate-700 border-slate-200 hover:bg-slate-50 hover:border-slate-300"
-                      }`}
+                    onClick={() => setInspectResourceId(activeSpotlight.id)}
+                    className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-[var(--border-default)] bg-[var(--background)] px-3 text-xs font-medium text-[var(--text-primary)] hover:border-[var(--border-strong)] transition-colors cursor-pointer"
                   >
-                    {cat.label}
+                    <Maximize2 className="h-3.5 w-3.5 text-[var(--text-muted)]" strokeWidth={1.5} />
+                    <span>Inspect dossier</span>
                   </button>
-                );
-              })}
-            </div>
-          </div>
 
-          {/* Real-Time Catalog Metrics Bar */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-6 border-t border-slate-200 font-mono text-xs">
-            <div className="p-3 rounded-xl bg-slate-50 border border-slate-200">
-              <div className="text-xl font-bold text-slate-900 font-display">
-                {resources.length}+
-              </div>
-              <div className="text-[10.5px] uppercase font-semibold text-slate-500">
-                Verified Resources
+                  <a
+                    href={activeSpotlight.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex h-8 items-center gap-1 text-xs font-medium text-[var(--accent)] hover:underline"
+                  >
+                    <span>Visit site</span>
+                    <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.5} />
+                  </a>
+                </div>
               </div>
             </div>
-
-            <div className="p-3 rounded-xl bg-slate-50 border border-slate-200">
-              <div className="text-xl font-bold text-slate-900 font-display">
-                22
-              </div>
-              <div className="text-[10.5px] uppercase font-semibold text-slate-500">
-                Design Taxonomies
-              </div>
-            </div>
-
-            <div className="p-3 rounded-xl bg-slate-50 border border-slate-200">
-              <div className="text-xl font-bold text-blue-600 font-display">
-                100%
-              </div>
-              <div className="text-[10.5px] uppercase font-semibold text-slate-500">
-                Editorial Curation
-              </div>
-            </div>
-
-            <div className="p-3 rounded-xl bg-slate-50 border border-slate-200">
-              <div className="text-xl font-bold text-emerald-600 font-display">
-                0ms
-              </div>
-              <div className="text-[10.5px] uppercase font-semibold text-slate-500">
-                Local-First Persistence
-              </div>
-            </div>
-          </div>
-
+          )}
         </div>
       </div>
     </section>

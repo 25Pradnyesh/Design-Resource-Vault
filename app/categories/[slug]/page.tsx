@@ -56,62 +56,63 @@ export default function CategoryPage({
     return map;
   }, [categoryResources, intent, viewCounts, filterState.query]);
 
-  // Related adjacent categories
   const relatedCategories = useMemo(() => {
-    return categories
-      .filter((c) => c.id !== category.id)
-      .slice(0, 4);
+    return categories.filter((c) => c.id !== category.id).slice(0, 4);
   }, [category.id]);
 
   return (
     <div className="w-full flex flex-col min-h-screen bg-[var(--background)] text-[var(--text-primary)] font-sans">
-      {/* Category Header (Focused Design Library Style) */}
-      <div className="w-full border-b border-[var(--border)] bg-[var(--surface)] pt-8 pb-8 px-4 sm:px-8 lg:px-12">
-        <div className="mx-auto max-w-7xl">
+      {/* Category Header */}
+      <div className="w-full border-b border-[var(--border-default)] bg-[var(--surface)] py-8 px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-[1440px]">
           <Link
             href="/"
-            className="inline-flex items-center gap-1.5 font-mono text-xs text-[var(--text-muted)] hover:text-[var(--text-primary)] transition-colors mb-4 uppercase"
+            className="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--accent)] transition-colors mb-4"
           >
-            <ArrowLeft className="h-3.5 w-3.5" /> BACK TO ALL RESOURCES
+            <ArrowLeft className="h-3.5 w-3.5" strokeWidth={1.5} />
+            <span>Back to all resources</span>
           </Link>
 
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-6">
             <div className="space-y-2 max-w-2xl">
-              <div className="flex items-center gap-2.5 font-mono text-xs text-[var(--text-muted)] uppercase tracking-wider">
-                <span className="h-4 w-4 shrink-0 flex items-center justify-center text-[var(--accent)]">
-                  <CategoryIcon id={category.id} className="h-4 w-4" />
-                </span>
-                <span>CATEGORY // {category.slug}</span>
+              <div className="flex items-center gap-2 text-xs font-mono text-[var(--text-muted)]">
+                <CategoryIcon id={category.id} size={16} className="text-[var(--accent)]" />
+                <span>{category.slug}</span>
               </div>
-              <h1 className="text-2xl sm:text-4xl font-bold tracking-tight text-[var(--text-primary)]">
+              <h1 className="text-2xl sm:text-4xl font-medium tracking-[-0.02em] text-[var(--text-primary)]">
                 {category.name}
               </h1>
-              <p className="text-xs sm:text-sm text-[var(--text-muted)] leading-relaxed">
+              <p className="text-sm text-[var(--text-secondary)] leading-relaxed">
                 {category.description}
               </p>
             </div>
 
-            <div className="shrink-0 flex items-center">
-              <div className="border border-[var(--border)] bg-[var(--surface-hover)] px-4 py-2.5 rounded-xl font-mono text-xs space-y-0.5 shadow-2xs">
-                <div className="text-[10px] uppercase tracking-wider text-[var(--text-muted)]">RESOURCES</div>
-                <div className="text-xl font-bold text-[var(--text-primary)]">{categoryResources.length}</div>
+            <div className="shrink-0">
+              <div className="border border-[var(--border-default)] bg-[var(--background)] px-4 py-3 rounded-xl">
+                <div className="text-xs text-[var(--text-muted)]">Resources</div>
+                <div className="text-2xl font-medium font-mono tabular-nums text-[var(--text-primary)] mt-0.5">
+                  {categoryResources.length}
+                </div>
               </div>
             </div>
           </div>
         </div>
       </div>
 
-      {/* Filter & In-Category Search Bar */}
-      <div className="w-full border-b border-[var(--border)] bg-[var(--background)] py-4 px-4 sm:px-8 lg:px-12">
-        <div className="mx-auto max-w-7xl space-y-3">
+      {/* Filter & Search Bar */}
+      <div className="w-full border-b border-[var(--border)] bg-[var(--background)] py-4 px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-[1440px] space-y-3">
           <div className="relative w-full">
-            <Search className="absolute left-3.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[var(--text-muted)]" />
+            <Search
+              className="absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--text-muted)]"
+              strokeWidth={1.5}
+            />
             <input
               value={filterState.query}
               onChange={(e) => filterState.setQuery(e.target.value)}
-              placeholder={`Search within ${category.name}...`}
+              placeholder={`Search in ${category.name}`}
               aria-label={`Search within ${category.name}`}
-              className="w-full rounded-xl border border-[var(--border)] bg-[var(--surface)] py-2 pl-9 pr-4 text-xs sm:text-sm text-[var(--text-primary)] outline-none placeholder:text-[var(--text-muted)] focus:border-[var(--border-strong)] transition-colors shadow-2xs font-sans"
+              className="w-full h-10 rounded-xl border border-[var(--border-default)] bg-[var(--surface)] pl-10 pr-4 text-sm text-[var(--text-primary)] outline-none placeholder:text-[var(--text-muted)] focus:border-[var(--accent)] focus:ring-2 focus:ring-[var(--ring)] transition-colors font-sans"
             />
           </div>
 
@@ -122,7 +123,7 @@ export default function CategoryPage({
             selectedPurposes={filterState.selectedPurposes}
             favoritesOnly={filterState.favoritesOnly}
             sort={filterState.sort}
-            onCategoriesChange={() => { }}
+            onCategoriesChange={() => {}}
             onTagsChange={filterState.setSelectedTags}
             onPurposeChange={filterState.setSelectedPurpose}
             onPurposesChange={filterState.setSelectedPurposes}
@@ -134,8 +135,8 @@ export default function CategoryPage({
       </div>
 
       {/* Resource Grid */}
-      <div className="w-full flex-1 py-10 px-4 sm:px-8 lg:px-12">
-        <div className="mx-auto max-w-7xl space-y-12">
+      <div className="w-full flex-1 py-10 px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-[1440px] space-y-12">
           <ResourceGrid
             resources={categoryResources}
             emptyTitle={`No resources found in ${category.name}`}
@@ -145,33 +146,33 @@ export default function CategoryPage({
             activeQuery={filterState.query}
           />
 
-          {/* Related Adjacent Categories Section */}
+          {/* Adjacent Categories */}
           <div className="pt-8 border-t border-[var(--border)]">
-            <div className="flex items-center justify-between mb-4">
-              <div className="flex items-center gap-2">
-                <span className="h-1.5 w-1.5 rounded-xs bg-[var(--accent)]" />
-                <h3 className="text-xs sm:text-sm font-bold uppercase tracking-wider text-[var(--text-primary)]">
-                  ADJACENT CATEGORIES
-                </h3>
-              </div>
-            </div>
+            <h3 className="text-base font-medium text-[var(--text-primary)] mb-4">
+              Adjacent categories
+            </h3>
 
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
               {relatedCategories.map((relCat) => (
                 <Link
                   key={relCat.id}
                   href={`/categories/${relCat.slug}`}
-                  className="p-3 rounded-xl border border-[var(--border)] bg-[var(--surface)] hover:bg-[var(--surface-hover)] hover:border-[var(--border-strong)] transition-colors flex items-center justify-between group shadow-2xs"
+                  className="h-12 px-3.5 rounded-lg border border-[var(--border-default)] bg-[var(--surface)] hover:bg-[var(--surface-muted)] hover:border-[var(--border-strong)] transition-colors flex items-center justify-between gap-2 group"
                 >
                   <div className="flex items-center gap-2.5 min-w-0">
-                    <span className="h-5 w-5 shrink-0 flex items-center justify-center text-[var(--accent)]">
-                      <CategoryIcon id={relCat.id} className="h-5 w-5" />
-                    </span>
-                    <span className="text-xs font-semibold text-[var(--text-primary)] group-hover:text-[var(--accent)] transition-colors truncate">
+                    <CategoryIcon
+                      id={relCat.id}
+                      size={16}
+                      className="text-[var(--text-muted)] group-hover:text-[var(--accent)] transition-colors"
+                    />
+                    <span className="text-sm font-medium text-[var(--text-primary)] truncate">
                       {relCat.name}
                     </span>
                   </div>
-                  <ArrowRight className="h-3 w-3 text-[var(--text-muted)] opacity-40 group-hover:opacity-100 group-hover:translate-x-0.5 transition-all shrink-0" />
+                  <ArrowRight
+                    className="h-3.5 w-3.5 text-[var(--text-muted)] opacity-50 group-hover:opacity-100 transition-opacity shrink-0"
+                    strokeWidth={1.5}
+                  />
                 </Link>
               ))}
             </div>

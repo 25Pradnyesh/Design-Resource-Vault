@@ -23,34 +23,33 @@ export default function FavoritesPage() {
 
   return (
     <div className="w-full flex flex-col min-h-screen bg-[var(--background)] text-[var(--text-primary)] font-sans">
-      {/* Header */}
-      <div className="w-full border-b border-[var(--border)] bg-[var(--surface)] pt-8 pb-8 px-4 sm:px-8 lg:px-12">
-        <div className="mx-auto max-w-7xl">
+      <div className="w-full border-b border-[var(--border-default)] bg-[var(--surface)] py-8 px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-[1440px]">
           <Link
             href="/"
-            className="inline-flex items-center gap-1.5 font-mono text-xs text-[var(--text-muted)] hover:text-[var(--text-primary)] transition-colors mb-4 uppercase"
+            className="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--accent)] transition-colors mb-4"
           >
-            <ArrowLeft className="h-3.5 w-3.5" /> BACK TO ALL RESOURCES
+            <ArrowLeft className="h-3.5 w-3.5" strokeWidth={1.5} />
+            <span>Back to all resources</span>
           </Link>
 
-          <div className="flex items-center gap-2 font-mono text-xs text-[var(--text-muted)] uppercase tracking-wider mb-1.5">
-            <Star className="h-3.5 w-3.5 fill-[var(--accent)] text-[var(--accent)]" />
-            <span>SAVED COLLECTION // STARRED ENTRIES</span>
+          <div className="flex items-center gap-2 text-xs font-mono text-[var(--text-muted)] mb-2">
+            <Star className="h-3.5 w-3.5 fill-[var(--accent)] text-[var(--accent)]" strokeWidth={1.5} />
+            <span>Saved collection</span>
           </div>
 
-          <h1 className="text-2xl sm:text-4xl font-bold tracking-tight text-[var(--text-primary)]">
+          <h1 className="text-2xl sm:text-4xl font-medium tracking-[-0.02em] text-[var(--text-primary)]">
             Favorites
           </h1>
-          <p className="text-xs sm:text-sm text-[var(--text-muted)] mt-1">
-            {resources.length} resources saved to your personal reference library.
+          <p className="text-sm text-[var(--text-secondary)] mt-1">
+            {resources.length} {resources.length === 1 ? "resource" : "resources"} saved to your reference library.
           </p>
         </div>
       </div>
 
-      {/* Filters (if items exist) */}
       {resources.length > 0 && (
-        <div className="w-full border-b border-[var(--border)] bg-[var(--background)] py-3 px-4 sm:px-8 lg:px-12">
-          <div className="mx-auto max-w-7xl space-y-2">
+        <div className="w-full border-b border-[var(--border)] bg-[var(--background)] py-4 px-4 sm:px-6 lg:px-8">
+          <div className="mx-auto max-w-[1440px] space-y-2">
             <Filters
               selectedCategories={filterState.selectedCategories}
               selectedTags={filterState.selectedTags}
@@ -62,7 +61,7 @@ export default function FavoritesPage() {
               onTagsChange={filterState.setSelectedTags}
               onPurposeChange={filterState.setSelectedPurpose}
               onPurposesChange={filterState.setSelectedPurposes}
-              onFavoritesChange={() => { }}
+              onFavoritesChange={() => {}}
               onSortChange={filterState.setSort}
               onClear={filterState.clearFilters}
             />
@@ -83,13 +82,12 @@ export default function FavoritesPage() {
         </div>
       )}
 
-      {/* Resource Grid */}
-      <div className="w-full flex-1 py-10 px-4 sm:px-8 lg:px-12">
-        <div className="mx-auto max-w-7xl">
+      <div className="w-full flex-1 py-10 px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-[1440px]">
           <ResourceGrid
             resources={resources}
             emptyTitle="No favorite resources yet"
-            emptyDescription="Click the star icon on any card in the reference library to save it here for fast daily access."
+            emptyDescription="Star any card in the reference library to save it here for daily access."
           />
         </div>
       </div>

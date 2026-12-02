@@ -23,7 +23,7 @@ function FaviconBadge({ domain }: { domain: string }) {
   const fallbackLetter = cleanDomain.charAt(0).toUpperCase() || "•";
 
   return (
-    <div className="w-4 h-4 rounded bg-slate-100 border border-slate-200 flex items-center justify-center overflow-hidden shrink-0 shadow-2xs">
+    <div className="w-4 h-4 rounded bg-[var(--surface-muted)] border border-[var(--border)] flex items-center justify-center overflow-hidden shrink-0">
       {!hasError ? (
         /* eslint-disable-next-line @next/next/no-img-element */
         <img
@@ -31,12 +31,12 @@ function FaviconBadge({ domain }: { domain: string }) {
           alt=""
           width={12}
           height={12}
-          className="h-3 w-3 object-contain opacity-90"
+          className="h-3 w-3 object-contain"
           onError={() => setHasError(true)}
           loading="lazy"
         />
       ) : (
-        <span className="font-mono text-[8px] font-bold text-slate-500 leading-none">
+        <span className="font-mono text-[10px] font-medium text-[var(--text-muted)] leading-none">
           {fallbackLetter}
         </span>
       )}
@@ -46,6 +46,7 @@ function FaviconBadge({ domain }: { domain: string }) {
 
 export function ResourceCard({
   resource,
+  index,
   scoredMatch,
   activeQuery,
   dense = false,
@@ -58,7 +59,6 @@ export function ResourceCard({
   const matchPercentage = scoredMatch?.matchPercentage;
   const matchExplanation = scoredMatch?.matchExplanation;
 
-  // Curated tags
   const tags = resource.tags || [];
   const displayTags = dense ? tags.slice(0, 1) : tags.slice(0, 2);
   const remainingTagCount = Math.max(0, tags.length - (dense ? 1 : 2));
@@ -66,117 +66,90 @@ export function ResourceCard({
   return (
     <div
       className={cn(
-        "group resource-card relative flex flex-col justify-between rounded-xl border border-[var(--border)] bg-white overflow-hidden select-none font-sans transition-all duration-200 hover:border-slate-400 hover:shadow-md",
-        dense ? "p-2.5" : "p-3.5"
+        "group resource-card relative flex flex-col justify-between rounded-2xl border border-[var(--border-default)] bg-[var(--surface)] overflow-hidden select-none font-sans hover:border-[var(--border-strong)]",
+        dense ? "p-3" : "p-4"
       )}
     >
-      {/* Top Left: Active Match Score Pill (when searching) */}
-      {activeQuery && matchPercentage !== undefined && (
-        <div className="absolute top-2.5 left-2.5 z-20 pointer-events-none">
-          <span
-            className={cn(
-              "px-2 py-0.5 rounded font-mono text-[9px] font-bold border backdrop-blur-xs shadow-xs",
-              matchPercentage >= 85
-                ? "bg-emerald-50 text-emerald-700 border-emerald-300"
-                : "bg-blue-50 text-blue-700 border-blue-300"
-            )}
-          >
-            {matchPercentage}% MATCH
-          </span>
-        </div>
-      )}
-
-      {/* Top Right: Favorite Button */}
-      <button
-        type="button"
-        onClick={(e) => {
-          e.preventDefault();
-          e.stopPropagation();
-          toggleFavorite(resource.id);
-        }}
-        className="absolute top-2.5 right-2.5 z-20 p-1.5 rounded-full bg-white/95 backdrop-blur-xs border border-slate-200 text-slate-400 hover:text-rose-500 hover:scale-110 active:scale-95 transition-all cursor-pointer shadow-xs focus-visible:ring-2 focus-visible:ring-blue-600 outline-none"
-        aria-label={favorited ? `Remove ${resource.name} from favorites` : `Add ${resource.name} to favorites`}
-      >
-        <Heart
-          className={cn(
-            "h-3.5 w-3.5 transition-colors",
-            favorited
-              ? "fill-rose-500 text-rose-500"
-              : "text-slate-400 opacity-70 group-hover:opacity-100"
-          )}
-        />
-      </button>
-
-      {/* ZONE 1: Visual Specimen Frame with Quick Inspect Trigger */}
+      {/* Preview Frame (unobstructed) */}
       <div className="relative block w-full mb-3 overflow-hidden rounded-lg group/preview">
         <button
           type="button"
           onClick={() => setInspectResourceId(resource.id)}
-          className="w-full block text-left outline-none focus-visible:ring-2 focus-visible:ring-blue-600 cursor-pointer"
+          className="w-full block text-left outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] cursor-pointer rounded-lg"
           aria-label={`Inspect ${resource.name} specifications`}
         >
           <ResourcePreview resource={resource} dense={dense} />
         </button>
 
-        {/* Quick Inspect Hover Overlay Button */}
+        {/* Quick Inspect Hover Control */}
         <button
           type="button"
           onClick={() => setInspectResourceId(resource.id)}
-          className="absolute bottom-2 right-2 z-10 px-2.5 py-1 rounded bg-black/80 backdrop-blur-xs text-white font-mono text-[10px] font-medium opacity-0 group-hover/preview:opacity-100 transition-opacity duration-200 flex items-center gap-1.5 shadow-sm hover:bg-black cursor-pointer"
+          className="absolute bottom-2 right-2 z-10 h-7 px-2.5 rounded-md bg-[var(--text-primary)] text-[var(--surface)] font-sans text-xs font-medium opacity-0 group-hover/preview:opacity-100 transition-opacity duration-150 flex items-center gap-1.5 hover:bg-[var(--accent)] cursor-pointer"
         >
-          <Maximize2 className="h-3 w-3 text-cyan-400" />
-          <span>INSPECT</span>
+          <Maximize2 className="h-3.5 w-3.5" strokeWidth={1.5} />
+          <span>Inspect</span>
         </button>
       </div>
 
-      {/* Contextual Match Rationale (shown on active search query) */}
-      {activeQuery && matchExplanation && (
-        <div className="mb-2 px-2.5 py-1 rounded bg-slate-50 text-[10.5px] text-slate-600 line-clamp-1 italic font-sans border border-slate-200">
-          &ldquo;{matchExplanation}&rdquo;
-        </div>
-      )}
-
-      {/* ZONE 2: Identity (Title, Domain & Description) */}
-      <div className="flex flex-col gap-1 mb-2.5">
-        <div className="flex items-center justify-between gap-1.5">
-          <button
-            type="button"
-            onClick={() => setInspectResourceId(resource.id)}
-            className="text-left outline-none focus-visible:ring-2 focus-visible:ring-blue-600 rounded-xs group/title block"
-            title={`Inspect ${resource.name}`}
-          >
-            <h3 className="text-[13px] sm:text-[14px] font-bold text-slate-900 group-hover/title:text-blue-600 line-clamp-1 transition-colors leading-snug">
-              {resource.name}
-            </h3>
-          </button>
-          {resource.featured && (
-            <span className="px-1.5 py-0.2 bg-amber-50 border border-amber-300 text-amber-700 text-[8.5px] font-mono font-bold rounded uppercase shrink-0">
-              FEATURED
+      {/* Contextual Match Rationale & Score (when searching) */}
+      {activeQuery && (matchPercentage !== undefined || matchExplanation) && (
+        <div className="mb-2.5 flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-md bg-[var(--background)] text-xs text-[var(--text-secondary)] border border-[var(--border)]">
+          <span className="truncate">{matchExplanation || "Relevant match"}</span>
+          {matchPercentage !== undefined && (
+            <span className="font-mono text-[11px] tabular-nums text-[var(--accent)] font-medium shrink-0">
+              {matchPercentage}%
             </span>
           )}
         </div>
+      )}
 
-        {/* Domain & Source line */}
-        <div className="flex items-center gap-1.5 text-[11px] font-mono text-slate-500">
+      {/* Identity */}
+      <div className="flex flex-col gap-1 mb-3">
+        <div className="flex items-center justify-between gap-2">
+          <button
+            type="button"
+            onClick={() => setInspectResourceId(resource.id)}
+            className="text-left outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] rounded-sm group/title block min-w-0"
+            title={`Inspect ${resource.name}`}
+          >
+            <h3 className="text-sm sm:text-[15px] font-medium text-[var(--text-primary)] group-hover/title:text-[var(--accent)] line-clamp-1 transition-colors leading-snug">
+              {resource.name}
+            </h3>
+          </button>
+
+          {resource.featured ? (
+            <span className="font-mono text-[11px] font-medium text-[var(--accent)] shrink-0">
+              Featured
+            </span>
+          ) : (
+            typeof index === "number" && (
+              <span className="font-mono text-[11px] tabular-nums text-[var(--text-muted)] shrink-0">
+                {String(index + 1).padStart(3, "0")}
+              </span>
+            )
+          )}
+        </div>
+
+        <div className="flex items-center gap-1.5 text-xs font-mono text-[var(--text-muted)]">
           <FaviconBadge domain={domain} />
-          <span className="truncate font-medium">{domain}</span>
+          <span className="truncate">{domain}</span>
         </div>
 
         {!dense && (
-          <p className="text-[11.5px] text-slate-600 line-clamp-2 leading-relaxed mt-0.5 font-normal">
+          <p className="text-xs text-[var(--text-secondary)] line-clamp-2 leading-relaxed mt-1">
             {resource.description}
           </p>
         )}
       </div>
 
-      {/* ZONE 3: Archival Metadata (Tags) & Quick Actions */}
-      <div className="flex items-center justify-between gap-2 pt-2.5 border-t border-slate-100 mt-auto">
-        {/* Archival Tag Pills */}
-        <div className="flex items-center gap-1 overflow-hidden min-w-0 flex-1">
+      {/* Footer: Tags & Actions */}
+      <div className="flex items-center justify-between gap-2 pt-3 border-t border-[var(--border)] mt-auto">
+        <div className="flex items-center gap-1.5 overflow-hidden min-w-0 flex-1">
           {displayTags.map((tag) => (
             <span
               key={tag}
-              className="font-mono text-[9.5px] font-semibold text-slate-600 bg-slate-100 border border-slate-200 px-1.5 py-0.5 rounded tracking-tight uppercase truncate max-w-[90px]"
+              className="font-mono text-[11px] text-[var(--text-secondary)] bg-[var(--surface-muted)] px-2 py-0.5 rounded-md truncate max-w-[100px]"
               title={tag}
             >
               {tag}
@@ -184,7 +157,7 @@ export function ResourceCard({
           ))}
           {remainingTagCount > 0 && (
             <span
-              className="font-mono text-[9px] text-slate-400 font-bold shrink-0"
+              className="font-mono text-[11px] tabular-nums text-[var(--text-muted)] shrink-0"
               title={`${remainingTagCount} more tags`}
             >
               +{remainingTagCount}
@@ -192,30 +165,44 @@ export function ResourceCard({
           )}
         </div>
 
-        {/* Action Affordance Controls */}
         <div className="flex items-center gap-1 shrink-0">
-          {/* Detailed Spec Page Link */}
+          <button
+            type="button"
+            onClick={(e) => {
+              e.preventDefault();
+              e.stopPropagation();
+              toggleFavorite(resource.id);
+            }}
+            className="flex h-7 w-7 items-center justify-center rounded-md text-[var(--text-muted)] hover:text-[var(--accent)] hover:bg-[var(--accent-soft)] transition-colors duration-150 active:scale-[0.97] cursor-pointer focus-visible:ring-2 focus-visible:ring-[var(--accent)] outline-none"
+            aria-label={favorited ? `Remove ${resource.name} from favorites` : `Add ${resource.name} to favorites`}
+          >
+            <Heart
+              className={cn(
+                "h-3.5 w-3.5 transition-colors",
+                favorited ? "fill-[var(--accent)] text-[var(--accent)]" : "text-[var(--text-muted)]"
+              )}
+              strokeWidth={1.5}
+            />
+          </button>
+
           <Link
             href={`/resources/${resource.slug}`}
-            className="p-1 rounded text-slate-400 hover:text-slate-900 hover:bg-slate-100 transition-colors inline-flex items-center justify-center focus-visible:ring-2 focus-visible:ring-blue-600 outline-none"
+            className="px-2 py-1 rounded-md text-xs font-medium text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:bg-[var(--surface-muted)] transition-colors focus-visible:ring-2 focus-visible:ring-[var(--accent)] outline-none"
             title={`Open full specification page for ${resource.name}`}
             aria-label={`View full dossier for ${resource.name}`}
           >
-            <span className="font-mono text-[10px] font-bold uppercase text-slate-500 hover:text-slate-900">
-              SPEC
-            </span>
+            Dossier
           </Link>
 
-          {/* Direct External Link */}
           <a
             href={resource.url}
             target="_blank"
             rel="noopener noreferrer"
-            className="p-1.5 rounded text-slate-400 hover:text-blue-600 hover:bg-blue-50 transition-colors inline-flex items-center justify-center group/arrow focus-visible:ring-2 focus-visible:ring-blue-600 outline-none"
+            className="flex h-7 w-7 rounded-md text-[var(--text-muted)] hover:text-[var(--accent)] hover:bg-[var(--accent-soft)] transition-colors items-center justify-center focus-visible:ring-2 focus-visible:ring-[var(--accent)] outline-none"
             title={`Visit ${domain}`}
             aria-label={`Visit ${resource.name} website`}
           >
-            <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            <ArrowUpRight className="h-4 w-4" strokeWidth={1.5} />
           </a>
         </div>
       </div>

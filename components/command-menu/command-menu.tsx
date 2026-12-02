@@ -16,7 +16,7 @@ export function SearchTrigger({ className }: { className?: string }) {
       type="button"
       onClick={() => setCommandMenuOpen(true)}
       className={cn(
-        "px-3 py-1.5 border border-[#d8d8d8] text-[14px] font-light text-[#000000] hover:border-[#000000] transition-colors cursor-pointer",
+        "h-9 px-3 rounded-lg border border-[var(--border-default)] bg-[var(--surface)] text-xs font-medium text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)] transition-colors cursor-pointer",
         className
       )}
     >
@@ -42,7 +42,6 @@ export function CommandMenu() {
 
   const { scored, adjacentConcepts } = searchResult;
 
-  // Global Keyboard Shortcut (⌘K / Ctrl+K) & Escape
   useEffect(() => {
     const handler = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
@@ -58,7 +57,6 @@ export function CommandMenu() {
     return () => window.removeEventListener("keydown", handler);
   }, [commandMenuOpen, setCommandMenuOpen]);
 
-  // Reset state on open/close
   useEffect(() => {
     if (!commandMenuOpen) {
       setQuery("");
@@ -66,7 +64,7 @@ export function CommandMenu() {
     } else {
       setTimeout(() => {
         inputRef.current?.focus();
-      }, 50);
+      }, 40);
     }
   }, [commandMenuOpen]);
 
@@ -82,12 +80,11 @@ export function CommandMenu() {
     [router, setCommandMenuOpen]
   );
 
-  // Keyboard navigation
   const handleKeyDown = (e: React.KeyboardEvent) => {
-    if (e.key === "ArrowDown") {
+    if (e.key === "ArrowDown" && scored.length > 0) {
       e.preventDefault();
       setSelectedIndex((prev) => (prev < scored.length - 1 ? prev + 1 : 0));
-    } else if (e.key === "ArrowUp") {
+    } else if (e.key === "ArrowUp" && scored.length > 0) {
       e.preventDefault();
       setSelectedIndex((prev) => (prev > 0 ? prev - 1 : scored.length - 1));
     } else if (e.key === "Enter" && scored[selectedIndex]) {
@@ -107,47 +104,48 @@ export function CommandMenu() {
     >
       {/* Backdrop */}
       <div
-        className="fixed inset-0 bg-black/40 cursor-pointer"
+        className="fixed inset-0 bg-[#1F1B16]/40 cursor-pointer"
         onClick={() => setCommandMenuOpen(false)}
         aria-hidden="true"
       />
 
       {/* Modal Window */}
       <div
-        className="relative z-10 w-full max-w-2xl bg-[#ffffff] border border-[#000000] overflow-hidden spotlight-window"
+        className="relative z-10 w-full max-w-2xl rounded-2xl bg-[var(--surface-elevated)] border border-[var(--border-default)] shadow-[var(--popover-shadow)] overflow-hidden animate-popover-in"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Input Bar */}
-        <div className="flex items-center px-6 py-4 border-b border-[#000000]">
-          <Search className="h-5 w-5 text-[#000000] mr-4 shrink-0" />
+        <div className="flex items-center px-5 py-3.5 border-b border-[var(--border)]">
+          <Search className="h-4 w-4 text-[var(--text-muted)] mr-3 shrink-0" strokeWidth={1.5} />
           <input
             ref={inputRef}
             type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             onKeyDown={handleKeyDown}
-            placeholder="Search specimen archive..."
-            className="w-full text-[21px] font-extralight text-[#000000] placeholder:text-[#888888] outline-none bg-transparent rounded-none"
+            placeholder="Search resources, tools, or stacks"
+            className="w-full text-base font-normal text-[var(--text-primary)] placeholder:text-[var(--text-muted)] outline-none bg-transparent"
           />
           <button
             type="button"
             onClick={() => setCommandMenuOpen(false)}
-            className="p-1 text-[#000000] hover:opacity-50 cursor-pointer"
+            className="flex h-8 w-8 items-center justify-center rounded-lg text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:bg-[var(--surface-muted)] transition-colors cursor-pointer"
+            aria-label="Close search"
           >
-            <X className="h-5 w-5" />
+            <X className="h-4 w-4" strokeWidth={1.5} />
           </button>
         </div>
 
-        {/* Adjacent Concepts Strip */}
+        {/* Adjacent Concepts */}
         {adjacentConcepts.length > 0 && (
-          <div className="px-6 py-2 bg-[#f0f0f0] border-b border-[#d8d8d8] flex items-center gap-2 text-[13px] font-light text-[#666666]">
-            <span>PATHS:</span>
+          <div className="px-5 py-2.5 bg-[var(--background)] border-b border-[var(--border)] flex flex-wrap items-center gap-2 text-xs text-[var(--text-muted)]">
+            <span>Related:</span>
             {adjacentConcepts.map((c) => (
               <button
                 key={c}
                 type="button"
                 onClick={() => setQuery(c)}
-                className="underline underline-offset-2 text-[#000000] hover:opacity-60 cursor-pointer"
+                className="px-2 py-0.5 rounded-md border border-[var(--border-default)] bg-[var(--surface)] text-[var(--text-primary)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors cursor-pointer"
               >
                 {c}
               </button>
@@ -156,7 +154,11 @@ export function CommandMenu() {
         )}
 
         {/* Results List */}
-        <div className="max-h-[60vh] overflow-y-auto divide-y divide-[#d8d8d8]">
+        <div
+          id="command-results-list"
+          role="listbox"
+          className="max-h-[60vh] overflow-y-auto divide-y divide-[var(--border)]"
+        >
           {scored.length > 0 ? (
             scored.map((item, index) => {
               const res = item.resource;
@@ -167,40 +169,59 @@ export function CommandMenu() {
               return (
                 <div
                   key={res.id}
+                  role="option"
+                  aria-selected={isSelected}
                   ref={(el) => {
                     itemRefs.current[index] = el;
                   }}
                   onClick={() => navigateToResource(res.slug)}
                   onMouseEnter={() => setSelectedIndex(index)}
                   className={cn(
-                    "px-6 py-4 flex items-center justify-between cursor-pointer transition-colors",
-                    isSelected ? "bg-[#f0f0f0]" : "bg-[#ffffff] hover:bg-[#fafafa]"
+                    "px-5 py-3 flex items-center justify-between gap-4 cursor-pointer transition-colors duration-150",
+                    isSelected ? "bg-[var(--surface-muted)]" : "bg-[var(--surface-elevated)] hover:bg-[var(--background)]"
                   )}
                 >
-                  <div className="space-y-0.5 min-w-0 pr-4">
-                    <div className="text-[12px] font-light text-[#888888] uppercase tracking-wider">
-                      {catName} · {domain}
-                    </div>
-                    <div className="text-[18px] font-extralight text-[#000000] truncate">
+                  <div className="space-y-0.5 min-w-0">
+                    <div className="text-sm font-medium text-[var(--text-primary)] truncate">
                       {res.name}
+                    </div>
+                    <div className="font-mono text-xs text-[var(--text-muted)] truncate">
+                      {catName} · {domain}
                     </div>
                   </div>
 
-                  <ArrowRight className="h-4 w-4 text-[#000000] shrink-0 opacity-60" />
+                  <ArrowRight
+                    className={cn(
+                      "h-4 w-4 shrink-0 transition-colors",
+                      isSelected ? "text-[var(--accent)]" : "text-[var(--text-muted)]"
+                    )}
+                    strokeWidth={1.5}
+                  />
                 </div>
               );
             })
           ) : (
-            <div className="p-8 text-center text-[15px] font-light text-[#666666]">
-              No specimens matched &ldquo;{query}&rdquo;
+            <div className="p-8 text-center space-y-3">
+              <p className="text-sm text-[var(--text-secondary)]">
+                No resources found for &ldquo;{query}&rdquo;
+              </p>
+              {query && (
+                <button
+                  type="button"
+                  onClick={() => setQuery("")}
+                  className="inline-flex h-8 items-center px-3 rounded-lg border border-[var(--border-default)] bg-[var(--background)] text-xs font-medium text-[var(--text-primary)] hover:border-[var(--border-strong)] transition-colors cursor-pointer"
+                >
+                  Clear search
+                </button>
+              )}
             </div>
           )}
         </div>
 
         {/* Footer */}
-        <div className="px-6 py-3 border-t border-[#d8d8d8] bg-[#f0f0f0] flex items-center justify-between text-[12px] font-light text-[#888888]">
-          <span>SELECT WITH ↑↓ · OPEN WITH ↵</span>
-          <span>ESC TO CLOSE</span>
+        <div className="px-5 py-2.5 border-t border-[var(--border)] bg-[var(--background)] flex items-center justify-between font-mono text-xs text-[var(--text-muted)]">
+          <span>↑↓ Navigate · ↵ Open</span>
+          <span>Esc to close</span>
         </div>
       </div>
     </div>

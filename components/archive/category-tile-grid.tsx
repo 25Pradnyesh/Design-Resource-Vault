@@ -1,9 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowRight, Layers } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { categories } from "@/data/categories";
 import { useResources } from "@/lib/resource-context";
+import { CategoryIcon } from "@/components/ui/category-icon";
 
 export function CategoryTileGrid() {
   const { categoryCounts } = useResources();
@@ -11,27 +12,26 @@ export function CategoryTileGrid() {
   return (
     <section
       id="categories"
-      className="w-full bg-white py-10 sm:py-14 px-4 sm:px-8 lg:px-12 font-sans select-none scroll-mt-20 border-b border-slate-200"
+      className="w-full bg-[var(--surface)] py-10 sm:py-12 px-4 sm:px-6 lg:px-8 font-sans select-none scroll-mt-20 border-b border-[var(--border-default)]"
     >
-      <div className="mx-auto max-w-7xl space-y-6">
+      <div className="mx-auto max-w-[1440px] space-y-6">
         {/* Section Header */}
-        <div className="flex items-center justify-between gap-4 pb-3 border-b border-slate-200">
-          <div className="flex items-center gap-2.5">
-            <span className="h-2 w-2 rounded-full bg-blue-600 inline-block" />
-            <h2 className="font-display text-sm sm:text-base font-bold uppercase tracking-wider text-slate-900">
-              Browse Taxonomies
+        <div className="flex items-baseline justify-between gap-4 pb-3 border-b border-[var(--border)]">
+          <div className="flex items-baseline gap-3">
+            <h2 className="text-lg font-medium text-[var(--text-primary)]">
+              Browse taxonomies
             </h2>
-            <span className="text-[11px] font-mono text-slate-500 bg-slate-100 px-2 py-0.5 rounded font-bold border border-slate-200">
-              {categories.length} DOMAINS
+            <span className="font-mono text-xs tabular-nums text-[var(--text-muted)]">
+              {categories.length} domains
             </span>
           </div>
-          <div className="text-[11px] font-mono text-slate-400 tracking-wider uppercase hidden sm:block">
-            SPECIALIZED REFERENCE DIRECTORY
-          </div>
+          <span className="text-xs text-[var(--text-muted)] hidden sm:block">
+            Organized by craft, tooling, and system pattern
+          </span>
         </div>
 
-        {/* 6-Column High-Density Category Grid */}
-        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-4 xl:grid-cols-6 gap-3 sm:gap-3.5">
+        {/* Compact Archival Index Directory */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-2">
           {categories.map((cat, idx) => {
             const count = categoryCounts[cat.id] ?? 0;
             const num = String(idx + 1).padStart(2, "0");
@@ -40,40 +40,32 @@ export function CategoryTileGrid() {
               <Link
                 key={cat.id}
                 href={`/categories/${cat.slug}`}
-                className="category-card-item group relative flex flex-col justify-between rounded-xl p-3.5 sm:p-4 border border-slate-200 bg-slate-50/50 hover:bg-white hover:border-slate-400 transition-all duration-200 cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-blue-600 hover:shadow-sm"
+                className="group flex h-12 items-center gap-3 rounded-lg border border-[var(--border)] bg-[var(--background)] px-3 hover:bg-[var(--surface-muted)] hover:border-[var(--border-strong)] transition-colors duration-150 outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
               >
-                {/* Index tag */}
-                <div className="flex items-center justify-between font-mono text-[10px] text-slate-400 font-semibold mb-2">
-                  <span className="text-slate-700 font-bold group-hover:text-blue-600 transition-colors">
-                    {num}
-                  </span>
-                  <span className="text-[8.5px] uppercase tracking-widest text-slate-400">
-                    CAT
-                  </span>
-                </div>
+                <span className="w-6 shrink-0 font-mono text-xs tabular-nums text-[var(--text-muted)] group-hover:text-[var(--accent)] transition-colors">
+                  {num}
+                </span>
 
-                {/* Archetype Icon & Emoji badge */}
-                <div className="my-2 flex items-center justify-start gap-2">
-                  <span className="text-xl" role="img" aria-label={cat.name}>
-                    {cat.emoji}
-                  </span>
-                </div>
+                <span className="flex w-4 shrink-0 items-center justify-center">
+                  <CategoryIcon
+                    id={cat.id}
+                    size={16}
+                    className="text-[var(--text-muted)] group-hover:text-[var(--text-primary)] transition-colors"
+                  />
+                </span>
 
-                {/* Bottom Metadata */}
-                <div className="pt-2 border-t border-slate-200/80 flex items-end justify-between gap-1.5 mt-auto">
-                  <div className="min-w-0 flex-1">
-                    <h3 className="text-xs font-bold text-slate-900 leading-snug line-clamp-1 group-hover:text-blue-600 transition-colors">
-                      {cat.name}
-                    </h3>
-                    <p className="font-mono text-[9.5px] text-slate-500 font-medium mt-0.5">
-                      {count} {count === 1 ? "specimen" : "specimens"}
-                    </p>
-                  </div>
+                <span className="flex-1 truncate text-sm font-medium text-[var(--text-primary)]">
+                  {cat.name}
+                </span>
 
-                  <div className="w-5 h-5 rounded-full bg-slate-100 flex items-center justify-center text-slate-400 group-hover:bg-blue-600 group-hover:text-white transition-colors shrink-0">
-                    <ArrowRight className="w-2.5 h-2.5" />
-                  </div>
-                </div>
+                <span className="font-mono text-xs tabular-nums text-[var(--text-muted)] shrink-0">
+                  {count}
+                </span>
+
+                <ArrowRight
+                  className="h-3.5 w-3.5 shrink-0 text-[var(--text-muted)] opacity-0 group-hover:opacity-100 transition-opacity duration-150"
+                  strokeWidth={1.5}
+                />
               </Link>
             );
           })}

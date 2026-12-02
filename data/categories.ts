@@ -150,8 +150,8 @@ export const categories: Category[] = [
   },
   {
     id: "iconography",
-    name: "ICONOGRAPHY",
-    emoji: "✨",
+    name: "Iconography",
+    emoji: "✦",
     slug: "iconography",
     description: "Curated collection of open-source, 3D, animated, brand, and specialty icons.",
   },

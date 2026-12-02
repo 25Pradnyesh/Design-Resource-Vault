@@ -34,6 +34,16 @@ interface AddResourceFormProps {
   editId?: string;
 }
 
+const QUADRANT_LABELS: Record<
+  "whatItDoes" | "whyUseIt" | "whenToUseIt" | "howToUseIt",
+  string
+> = {
+  whatItDoes: "What it does",
+  whyUseIt: "Why use it",
+  whenToUseIt: "When to use it",
+  howToUseIt: "How to use it",
+};
+
 export function AddResourceForm({ open, onClose, initialData, editId }: AddResourceFormProps) {
   const { addResource, updateResource, getResourceById } = useResources();
   const [form, setForm] = useState<CreateResourceInput>(emptyForm);
@@ -125,20 +135,20 @@ export function AddResourceForm({ open, onClose, initialData, editId }: AddResou
     <Modal
       open={open}
       onClose={onClose}
-      title={editId ? "Edit Resource" : "Add Resource"}
-      description="Register a new tool or reference to the vault."
+      title={editId ? "Edit resource" : "Add resource"}
+      description="Register a new tool or reference in the vault."
       size="lg"
     >
       <form onSubmit={handleSubmit} className="space-y-4 font-sans text-xs">
-        <div className="grid gap-3 sm:grid-cols-2">
-          <Field label="RESOURCE NAME" error={errors.name}>
+        <div className="grid gap-4 sm:grid-cols-2">
+          <Field label="Resource name" error={errors.name}>
             <Input
               value={form.name}
               onChange={(e) => updateField("name", e.target.value)}
-              placeholder="e.g. Motion.dev"
+              placeholder="Motion"
             />
           </Field>
-          <Field label="WEBSITE URL" error={errors.url}>
+          <Field label="Website URL" error={errors.url}>
             <Input
               value={form.url}
               onChange={(e) => updateField("url", e.target.value)}
@@ -147,20 +157,17 @@ export function AddResourceForm({ open, onClose, initialData, editId }: AddResou
           </Field>
         </div>
 
-        <Field label="DESCRIPTION" error={errors.description}>
+        <Field label="Description" error={errors.description}>
           <Textarea
             value={form.description}
             onChange={(e) => updateField("description", e.target.value)}
-            placeholder="Concise summary of what this tool does..."
+            placeholder="Concise summary of what this tool does"
             rows={2}
           />
         </Field>
 
         {(["whatItDoes", "whyUseIt", "whenToUseIt", "howToUseIt"] as const).map((field) => (
-          <Field
-            key={field}
-            label={field.replace(/([A-Z])/g, " $1").toUpperCase()}
-          >
+          <Field key={field} label={QUADRANT_LABELS[field]}>
             <Textarea
               value={form[field]}
               onChange={(e) => updateField(field, e.target.value)}
@@ -169,16 +176,16 @@ export function AddResourceForm({ open, onClose, initialData, editId }: AddResou
           </Field>
         ))}
 
-        <Field label="PURPOSE">
+        <Field label="Purpose">
           <Input
             value={form.purpose}
             onChange={(e) => updateField("purpose", e.target.value)}
-            placeholder="Primary use case and design purpose..."
+            placeholder="Primary use case"
           />
         </Field>
 
-        <Field label="CATEGORIES" error={errors.categories}>
-          <div className="flex flex-wrap gap-1.5 max-h-32 overflow-y-auto p-1 border border-[var(--border)] rounded-lg bg-[var(--surface-hover)]">
+        <Field label="Categories" error={errors.categories}>
+          <div className="flex flex-wrap gap-1.5 max-h-36 overflow-y-auto p-2 border border-[var(--border-default)] rounded-lg bg-[var(--background)]">
             {categories.map((cat) => {
               const selected = form.categories.includes(cat.id);
               return (
@@ -187,15 +194,17 @@ export function AddResourceForm({ open, onClose, initialData, editId }: AddResou
                   key={cat.id}
                   onClick={() => toggleCategory(cat.id)}
                   className={cn(
-                    "inline-flex items-center gap-1.5 px-2 py-1 rounded-md text-[11px] font-sans transition-colors cursor-pointer",
+                    "inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-sans transition-colors cursor-pointer",
                     selected
-                      ? "bg-[var(--accent)] text-white font-semibold shadow-2xs"
-                      : "bg-[var(--surface)] border border-[var(--border)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+                      ? "bg-[var(--accent)] text-white font-medium"
+                      : "bg-[var(--surface)] border border-[var(--border-default)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
                   )}
                 >
-                  <span className="h-3 w-3 shrink-0 flex items-center justify-center">
-                    <CategoryIcon id={cat.id} className="h-3 w-3" />
-                  </span>
+                  <CategoryIcon
+                    id={cat.id}
+                    size={12}
+                    className={selected ? "text-white" : "text-[var(--text-muted)]"}
+                  />
                   <span>{cat.name}</span>
                 </button>
               );
@@ -203,7 +212,7 @@ export function AddResourceForm({ open, onClose, initialData, editId }: AddResou
           </div>
         </Field>
 
-        <Field label="TAGS">
+        <Field label="Tags">
           <div className="flex gap-2">
             <Input
               value={tagInput}
@@ -234,7 +243,7 @@ export function AddResourceForm({ open, onClose, initialData, editId }: AddResou
                   }
                   className="cursor-pointer"
                 >
-                  #{tag} ×
+                  {tag} ×
                 </Badge>
               ))}
             </div>
@@ -246,16 +255,18 @@ export function AddResourceForm({ open, onClose, initialData, editId }: AddResou
             type="checkbox"
             checked={form.featured}
             onChange={(e) => updateField("featured", e.target.checked)}
-            className="rounded border-[var(--border)] accent-[var(--accent)]"
+            className="rounded border-[var(--border-default)] accent-[var(--accent)]"
           />
-          <span>Mark as Featured Resource</span>
+          <span>Mark as featured resource</span>
         </label>
 
         <div className="flex justify-end gap-2 pt-3 border-t border-[var(--border)]">
           <Button type="button" variant="ghost" size="sm" onClick={onClose}>
             Cancel
           </Button>
-          <Button type="submit" size="sm">{editId ? "Save Changes" : "Add to Vault"}</Button>
+          <Button type="submit" size="sm">
+            {editId ? "Save changes" : "Add to vault"}
+          </Button>
         </div>
       </form>
     </Modal>
@@ -273,11 +284,11 @@ function Field({
 }) {
   return (
     <div>
-      <label className="mb-1 block font-mono text-[10px] font-bold uppercase tracking-wider text-[var(--text-muted)]">
+      <label className="mb-1.5 block text-xs font-medium text-[var(--text-secondary)]">
         {label}
       </label>
       {children}
-      {error && <p className="mt-1 font-mono text-[10px] text-[var(--error)]">{error}</p>}
+      {error && <p className="mt-1 text-xs text-[var(--error)]">{error}</p>}
     </div>
   );
 }

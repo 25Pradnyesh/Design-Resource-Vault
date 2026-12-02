@@ -4,21 +4,21 @@ import { ArrowLeft } from "lucide-react";
 export default function NotFound() {
   return (
     <div className="flex min-h-[60vh] flex-col items-center justify-center py-20 text-center px-4 font-sans select-none">
-      <div className="text-6xl sm:text-8xl font-black font-mono tracking-tighter text-[var(--text-muted)]/25">
+      <div className="text-6xl sm:text-7xl font-medium font-mono tabular-nums text-[var(--text-muted)]">
         404
       </div>
-      <h1 className="mt-3 text-lg sm:text-xl font-bold tracking-tight text-[var(--text-primary)]">
-        Resource Not Found
+      <h1 className="mt-4 text-xl font-medium text-[var(--text-primary)]">
+        Resource not found
       </h1>
-      <p className="mt-1 text-xs text-[var(--text-muted)] max-w-sm">
+      <p className="mt-1.5 text-sm text-[var(--text-secondary)] max-w-sm">
         The requested resource or category does not exist in the vault directory.
       </p>
       <Link
         href="/"
-        className="mt-6 inline-flex items-center gap-2 rounded-lg bg-[var(--text-primary)] text-[var(--background)] px-4 py-2 text-xs font-semibold hover:opacity-90 transition-opacity shadow-2xs"
+        className="mt-6 inline-flex h-9 items-center gap-2 rounded-lg bg-[var(--text-primary)] hover:bg-[var(--accent)] text-[var(--surface)] px-4 text-xs font-medium transition-colors duration-150"
       >
-        <ArrowLeft className="h-3.5 w-3.5" />
-        <span>Return to All Resources</span>
+        <ArrowLeft className="h-3.5 w-3.5" strokeWidth={1.5} />
+        <span>Return to all resources</span>
       </Link>
     </div>
   );
