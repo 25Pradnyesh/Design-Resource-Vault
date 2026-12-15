@@ -31,10 +31,10 @@ function SpecimenBlueprint({
     case "frontend-animation":
     case "animation-motion-tools":
       return (
-        <div className="relative w-full h-full bg-[#1B1917] text-[#F7F4EE] flex flex-col justify-between p-4 border border-[var(--border-default)] overflow-hidden">
-          <div className="flex items-center justify-between text-[11px] font-mono text-[#A8A095]">
+        <div className="relative w-full h-full bg-[var(--ink-deep)] text-[var(--background)] flex flex-col justify-between p-4 border border-[var(--border-default)] overflow-hidden">
+          <div className="flex items-center justify-between text-[11px] font-mono text-[var(--ink-soft)]">
             <span className="truncate">{categoryName}</span>
-            <span className="shrink-0 text-[#E05A2B]">{tech}</span>
+            <span className="shrink-0 text-[var(--accent-on-dark)]">{tech}</span>
           </div>
 
           {/* Precision Motion & Spatial Curve Diagram */}
@@ -62,8 +62,8 @@ function SpecimenBlueprint({
             </svg>
           </div>
 
-          <div className="flex items-center justify-between text-[11px] font-mono text-[#A8A095] border-t border-white/10 pt-2">
-            <span className="truncate text-[#F7F4EE]">{domain}</span>
+          <div className="flex items-center justify-between text-[11px] font-mono text-[var(--ink-soft)] border-t border-white/10 pt-2">
+            <span className="truncate text-[var(--background)]">{domain}</span>
             <span className="shrink-0">0.22 · 1.00</span>
           </div>
         </div>
@@ -71,7 +71,7 @@ function SpecimenBlueprint({
 
     case "color-typography":
       return (
-        <div className="relative w-full h-full bg-[#FAF7F1] text-[var(--text-primary)] flex flex-col justify-between p-4 border border-[var(--border-default)] overflow-hidden">
+        <div className="relative w-full h-full bg-[var(--surface)] text-[var(--text-primary)] flex flex-col justify-between p-4 border border-[var(--border-default)] overflow-hidden">
           <div className="flex items-center justify-between text-[11px] font-mono text-[var(--text-muted)]">
             <span className="truncate">{categoryName}</span>
             <span className="shrink-0">{tech}</span>
@@ -85,9 +85,9 @@ function SpecimenBlueprint({
               <span className="font-mono text-xs text-[var(--accent)]">400 / 500</span>
             </div>
             <div className="flex items-center gap-1.5">
-              <span className="h-5 w-5 rounded bg-[#1F1B16]" />
-              <span className="h-5 w-5 rounded bg-[#C2410C]" />
-              <span className="h-5 w-5 rounded bg-[#EFE9DF] border border-[var(--border-default)]" />
+              <span className="h-5 w-5 rounded bg-[var(--text-primary)]" />
+              <span className="h-5 w-5 rounded bg-[var(--accent)]" />
+              <span className="h-5 w-5 rounded bg-[var(--surface-muted)] border border-[var(--border-default)]" />
             </div>
           </div>
 
@@ -102,7 +102,7 @@ function SpecimenBlueprint({
     case "ui-ux-prototyping":
     case "saas-product-design":
       return (
-        <div className="relative w-full h-full bg-[#F3EFE6] text-[var(--text-primary)] flex flex-col justify-between p-4 border border-[var(--border-default)] overflow-hidden">
+        <div className="relative w-full h-full bg-[var(--background-subtle)] text-[var(--text-primary)] flex flex-col justify-between p-4 border border-[var(--border-default)] overflow-hidden">
           <div className="flex items-center justify-between text-[11px] font-mono text-[var(--text-muted)]">
             <span className="truncate">{categoryName}</span>
             <span className="shrink-0">{tech}</span>
@@ -132,7 +132,7 @@ function SpecimenBlueprint({
     case "learning-vibe-coding":
     case "design-workflow":
       return (
-        <div className="relative w-full h-full bg-[#FAF7F1] text-[var(--text-primary)] flex flex-col justify-between p-4 border border-[var(--border-default)] overflow-hidden">
+        <div className="relative w-full h-full bg-[var(--surface)] text-[var(--text-primary)] flex flex-col justify-between p-4 border border-[var(--border-default)] overflow-hidden">
           <div className="flex items-center justify-between text-[11px] font-mono text-[var(--text-muted)]">
             <span className="truncate">{categoryName}</span>
             <span className="shrink-0 text-[var(--accent)]">{tech}</span>
@@ -162,7 +162,7 @@ function SpecimenBlueprint({
 
     default:
       return (
-        <div className="relative w-full h-full bg-[#F5F1E8] text-[var(--text-primary)] flex flex-col justify-between p-4 border border-[var(--border-default)] overflow-hidden">
+        <div className="relative w-full h-full bg-[var(--background)] text-[var(--text-primary)] flex flex-col justify-between p-4 border border-[var(--border-default)] overflow-hidden">
           <div className="flex items-center justify-between text-[11px] font-mono text-[var(--text-muted)]">
             <span className="truncate">{categoryName}</span>
             <span className="shrink-0">{tech}</span>

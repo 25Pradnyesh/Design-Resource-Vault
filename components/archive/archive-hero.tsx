@@ -203,7 +203,7 @@ export function ArchiveHero({
                 <button
                   type="button"
                   onClick={() => setInspectResourceId(activeSpotlight.id)}
-                  className="w-full block text-left cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] rounded-lg"
+                  className="w-full block text-left whitespace-normal cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] rounded-lg"
                 >
                   <ResourcePreview resource={activeSpotlight} />
                 </button>

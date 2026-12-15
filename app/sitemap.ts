@@ -1,9 +1,10 @@
 import type { MetadataRoute } from "next";
+import { SITE_URL } from "@/lib/utils";
 import { categories } from "@/data/categories";
 import { seedResources } from "@/data/resources";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = "https://design-resource-vault.local";
+  const baseUrl = SITE_URL;
   const now = new Date();
 
   // Static routes

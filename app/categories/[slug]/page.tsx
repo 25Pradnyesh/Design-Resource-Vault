@@ -61,7 +61,7 @@ export default function CategoryPage({
   }, [category.id]);
 
   return (
-    <div className="w-full flex flex-col min-h-screen bg-[var(--background)] text-[var(--text-primary)] font-sans">
+    <div className="w-full flex flex-col min-h-svh bg-[var(--background)] text-[var(--text-primary)] font-sans">
       {/* Category Header */}
       <div className="w-full border-b border-[var(--border-default)] bg-[var(--surface)] py-8 px-4 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-[1440px]">

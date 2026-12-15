@@ -1,4 +1,5 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
+import { SITE_URL } from "@/lib/utils";
 import { Inter, JetBrains_Mono } from "next/font/google";
 import { Providers } from "./providers";
 import { AppShell } from "@/components/layout/app-shell";
@@ -18,8 +19,15 @@ const jetbrainsMono = JetBrains_Mono({
   display: "swap",
 });
 
+export const viewport: Viewport = {
+  themeColor: "#F7F4EE",
+  colorScheme: "light",
+};
+
 export const metadata: Metadata = {
-  metadataBase: new URL("https://design-resource-vault.local"),
+  metadataBase: new URL(SITE_URL),
+  alternates: { canonical: "/" },
+  applicationName: "Design Resource Vault",
   title: {
     default: "Design Resource Vault — Curated Design Resources & Visual Reference System",
     template: "%s | Design Resource Vault",
@@ -76,7 +84,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`${inter.variable} ${jetbrainsMono.variable}`}>
-      <body className="font-sans antialiased bg-[var(--background)] text-[var(--text-primary)] min-h-screen flex flex-col selection:bg-[var(--accent)] selection:text-white">
+      <body className="font-sans antialiased bg-[var(--background)] text-[var(--text-primary)] min-h-svh flex flex-col selection:bg-[var(--accent)] selection:text-white">
         <Providers>
           <AppShell>{children}</AppShell>
         </Providers>

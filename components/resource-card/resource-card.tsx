@@ -75,7 +75,7 @@ export function ResourceCard({
         <button
           type="button"
           onClick={() => setInspectResourceId(resource.id)}
-          className="w-full block text-left outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] cursor-pointer rounded-lg"
+          className="w-full block text-left whitespace-normal focus-visible:ring-2 focus-visible:ring-[var(--accent)] cursor-pointer rounded-lg"
           aria-label={`Inspect ${resource.name} specifications`}
         >
           <ResourcePreview resource={resource} dense={dense} />
@@ -110,7 +110,7 @@ export function ResourceCard({
           <button
             type="button"
             onClick={() => setInspectResourceId(resource.id)}
-            className="text-left outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] rounded-sm group/title block min-w-0"
+            className="text-left whitespace-normal focus-visible:ring-2 focus-visible:ring-[var(--accent)] rounded-sm group/title block min-w-0"
             title={`Inspect ${resource.name}`}
           >
             <h3 className="text-sm sm:text-[15px] font-medium text-[var(--text-primary)] group-hover/title:text-[var(--accent)] line-clamp-1 transition-colors leading-snug">

@@ -3,7 +3,7 @@ import { ArrowLeft } from "lucide-react";
 
 export default function NotFound() {
   return (
-    <div className="flex min-h-[60vh] flex-col items-center justify-center py-20 text-center px-4 font-sans select-none">
+    <div className="flex min-h-[60svh] flex-col items-center justify-center py-20 text-center px-4 font-sans select-none">
       <div className="text-6xl sm:text-7xl font-medium font-mono tabular-nums text-[var(--text-muted)]">
         404
       </div>

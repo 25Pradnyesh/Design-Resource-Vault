@@ -53,7 +53,7 @@ export default function HomePage() {
     (filterState.sort !== "recent" && filterState.sort !== "relevance");
 
   return (
-    <div className="w-full flex flex-col min-h-screen bg-[var(--background)] text-[var(--text-primary)] font-sans">
+    <div className="w-full flex flex-col min-h-svh bg-[var(--background)] text-[var(--text-primary)] font-sans">
       {/* 01: Asymmetric Hero & Featured Specimen Stage */}
       <ArchiveHero
         activeQuery={filterState.query}

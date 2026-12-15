@@ -116,7 +116,7 @@ export function AddByUrlModal() {
           </div>
 
           {draft.status === "error" && (
-            <div className="flex items-center gap-2 text-xs text-[var(--error)]">
+            <div role="alert" className="flex items-center gap-2 text-xs text-[var(--error)]">
               <AlertCircle className="h-4 w-4" strokeWidth={1.5} />
               <span>{draft.error}</span>
             </div>

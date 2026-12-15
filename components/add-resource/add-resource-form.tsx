@@ -288,7 +288,7 @@ function Field({
         {label}
       </label>
       {children}
-      {error && <p className="mt-1 text-xs text-[var(--error)]">{error}</p>}
+      {error && <p role="alert" className="mt-1 text-xs text-[var(--error)]">{error}</p>}
     </div>
   );
 }

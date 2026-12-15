@@ -46,3 +46,10 @@ export function unique<T>(arr: T[]): T[] {
 export function pluralize(count: number, singular: string, plural?: string): string {
   return count === 1 ? singular : plural ?? `${singular}s`;
 }
+
+// Absolute origin for metadata, OG images, robots and sitemap. Set NEXT_PUBLIC_SITE_URL for a custom domain.
+export const SITE_URL =
+  process.env.NEXT_PUBLIC_SITE_URL ??
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL
+    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+    : "http://localhost:3000");

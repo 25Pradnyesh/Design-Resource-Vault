@@ -104,7 +104,7 @@ export function CommandMenu() {
     >
       {/* Backdrop */}
       <div
-        className="fixed inset-0 bg-[#1F1B16]/40 cursor-pointer"
+        className="fixed inset-0 bg-[var(--overlay)] cursor-pointer"
         onClick={() => setCommandMenuOpen(false)}
         aria-hidden="true"
       />
@@ -115,7 +115,7 @@ export function CommandMenu() {
         onClick={(e) => e.stopPropagation()}
       >
         {/* Input Bar */}
-        <div className="flex items-center px-5 py-3.5 border-b border-[var(--border)]">
+        <div className="flex items-center px-5 py-3.5 border-b border-[var(--border)] focus-within:ring-2 focus-within:ring-inset focus-within:ring-[var(--ring)]">
           <Search className="h-4 w-4 text-[var(--text-muted)] mr-3 shrink-0" strokeWidth={1.5} />
           <input
             ref={inputRef}
@@ -157,7 +157,7 @@ export function CommandMenu() {
         <div
           id="command-results-list"
           role="listbox"
-          className="max-h-[60vh] overflow-y-auto divide-y divide-[var(--border)]"
+          className="max-h-[60svh] overflow-y-auto divide-y divide-[var(--border)]"
         >
           {scored.length > 0 ? (
             scored.map((item, index) => {

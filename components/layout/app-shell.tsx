@@ -39,7 +39,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   }, []);
 
   return (
-    <div className="min-h-screen bg-[var(--background)] text-[var(--text-primary)] flex flex-col font-sans">
+    <div className="min-h-svh bg-[var(--background)] text-[var(--text-primary)] flex flex-col font-sans">
       {/* Persistent Header */}
       <header
         className={`fixed inset-x-0 top-0 z-40 h-16 select-none border-b transition-colors duration-150 ${
@@ -146,7 +146,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               transition={{ duration: shouldReduceMotion ? 0 : 0.16, ease: [0.22, 1, 0.36, 1] }}
-              className="fixed inset-0 z-50 bg-[#1F1B16]/40 cursor-pointer"
+              className="fixed inset-0 z-50 bg-[var(--overlay)] cursor-pointer"
               onClick={() => setSidebarOpen(false)}
               role="presentation"
               aria-label="Close navigation drawer"

@@ -74,6 +74,12 @@
   --semantic-error: #DC2626;
   --ring: rgba(194, 65, 12, 0.28);
 
+  /* Same-hue extensions: ink overlay and accent lifted for dark panels */
+  --overlay: rgba(31, 27, 22, 0.4);
+  --ink-deep: #1B1917;
+  --ink-soft: #A8A095;
+  --accent-on-dark: #E05A2B;
+
   /* Neutral Light Depth */
   --card-shadow: 0 1px 2px rgba(31, 27, 22, 0.05);
   --popover-shadow: 0 8px 24px rgba(31, 27, 22, 0.08);
@@ -92,6 +98,34 @@ html {
   scroll-behavior: smooth;
 }
 
+/* clip, not hidden: nothing scrolls sideways and position: sticky keeps working */
+html,
+body {
+  overflow-x: clip;
+}
+
+@layer base {
+  /* Fallback focus ring for anything without its own focus-visible:ring-* */
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  button,
+  [role="button"] {
+    white-space: nowrap;
+  }
+
+  /* Slashed zeros in code and data (JetBrains Mono "zero" feature) */
+  .font-mono,
+  code,
+  kbd,
+  pre,
+  samp {
+    font-feature-settings: "zero" 1;
+  }
+}
+
 body {
   background: var(--background);
   color: var(--text-primary);
@@ -99,6 +133,7 @@ body {
   font-weight: 400;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  hanging-punctuation: first allow-end last;
 }
 
 .font-display {
