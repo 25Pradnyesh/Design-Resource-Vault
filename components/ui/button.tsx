@@ -8,7 +8,7 @@ interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 
 const variants = {
   default:
-    "bg-[var(--text-primary)] text-[var(--surface)] hover:bg-[var(--accent)] font-medium",
+    "bg-[var(--accent)] text-white hover:bg-[var(--accent-hover)] font-medium",
   secondary:
     "bg-[var(--surface-muted)] text-[var(--text-primary)] hover:bg-[var(--surface-hover)] border border-[var(--border-default)] font-medium",
   ghost:

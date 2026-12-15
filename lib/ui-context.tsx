@@ -30,7 +30,7 @@ export function UIProvider({ children }: { children: ReactNode }) {
   const [addByUrlOpen, setAddByUrlOpen] = useState(false);
   const [editingResourceId, setEditingResourceId] = useState<string | null>(null);
   const [inspectResourceId, setInspectResourceId] = useState<string | null>(null);
-  const [viewMode, setViewMode] = useState<ViewMode>("gallery");
+  const [viewMode, setViewMode] = useState<ViewMode>("dense");
 
   const toggleSidebar = useCallback(() => setSidebarOpen((p) => !p), []);
 

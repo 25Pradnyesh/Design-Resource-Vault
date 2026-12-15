@@ -136,7 +136,7 @@ export function Filters({
             className={cn(
               "inline-flex h-8 items-center gap-2 px-3 rounded-lg border text-xs font-medium transition-colors duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]",
               isOpen || hasFilters
-                ? "bg-[var(--text-primary)] text-[var(--surface)] border-[var(--text-primary)]"
+                ? "bg-[var(--accent)] text-white border-[var(--accent)]"
                 : "bg-[var(--background)] text-[var(--text-secondary)] border-[var(--border-default)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]"
             )}
             aria-expanded={isOpen}
@@ -164,14 +164,14 @@ export function Filters({
               "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border font-sans text-xs font-semibold transition-colors cursor-pointer",
               "inline-flex h-8 items-center gap-1.5 px-3 rounded-lg border text-xs font-medium transition-colors duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]",
               favoritesOnly
-                ? "bg-[var(--accent-soft)] text-[var(--accent)] border-[var(--accent)]/40"
+                ? "bg-[var(--accent-soft)] text-[var(--accent-text)] border-[var(--accent)]/40"
                 : "bg-[var(--surface)] text-[var(--text-secondary)] border-[var(--border-default)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]"
             )}
           >
             <Star
               className={cn(
                 "h-3.5 w-3.5",
-                favoritesOnly ? "fill-[var(--accent)] text-[var(--accent)]" : "text-[var(--text-muted)]"
+                favoritesOnly ? "fill-[var(--accent)] text-[var(--accent-text)]" : "text-[var(--text-muted)]"
               )}
               strokeWidth={1.5}
             />
@@ -218,7 +218,7 @@ export function Filters({
               className={cn(
                 "flex h-6 w-7 items-center justify-center rounded-md transition-colors duration-150 cursor-pointer",
                 viewMode === "gallery"
-                  ? "bg-[var(--surface-elevated)] text-[var(--accent)] shadow-[var(--card-shadow)]"
+                  ? "bg-[var(--surface-elevated)] text-[var(--accent-text)] shadow-[var(--card-shadow)]"
                   : "text-[var(--text-muted)] hover:text-[var(--text-primary)]"
               )}
               title="Gallery view"
@@ -233,7 +233,7 @@ export function Filters({
               className={cn(
                 "flex h-6 w-7 items-center justify-center rounded-md transition-colors duration-150 cursor-pointer",
                 viewMode === "dense"
-                  ? "bg-[var(--surface-elevated)] text-[var(--accent)] shadow-[var(--card-shadow)]"
+                  ? "bg-[var(--surface-elevated)] text-[var(--accent-text)] shadow-[var(--card-shadow)]"
                   : "text-[var(--text-muted)] hover:text-[var(--text-primary)]"
               )}
               title="Compact grid view"
@@ -248,7 +248,7 @@ export function Filters({
               className={cn(
                 "flex h-6 w-7 items-center justify-center rounded-md transition-colors duration-150 cursor-pointer",
                 viewMode === "ledger"
-                  ? "bg-[var(--surface-elevated)] text-[var(--accent)] shadow-[var(--card-shadow)]"
+                  ? "bg-[var(--surface-elevated)] text-[var(--accent-text)] shadow-[var(--card-shadow)]"
                   : "text-[var(--text-muted)] hover:text-[var(--text-primary)]"
               )}
               title="Ledger table view"
@@ -404,7 +404,7 @@ export function Filters({
             <button
               type="button"
               onClick={() => setIsOpen(false)}
-              className="h-9 px-4 rounded-lg bg-[var(--text-primary)] hover:bg-[var(--accent)] text-[var(--surface)] text-xs font-medium transition-colors duration-150 cursor-pointer"
+              className="h-9 px-4 rounded-lg bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white text-xs font-medium transition-colors duration-150 cursor-pointer"
             >
               Apply filters
             </button>

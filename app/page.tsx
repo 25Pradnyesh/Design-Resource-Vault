@@ -64,9 +64,6 @@ export default function HomePage() {
         }
       />
 
-      {/* 02: Compact Archival Taxonomy Directory */}
-      {!hasActiveFilters && <CategoryTileGrid />}
-
       {/* 03: Primary Resource Library & Filter System */}
       <section
         id="resources-library"
@@ -80,7 +77,7 @@ export default function HomePage() {
                 <div className="text-xs font-medium text-[var(--text-primary)]">
                   Matching intent for &ldquo;{filterState.query}&rdquo;
                 </div>
-                <span className="font-mono text-xs tabular-nums text-[var(--accent)] font-medium">
+                <span className="font-mono text-xs tabular-nums text-[var(--accent-text)] font-medium">
                   {filtered.length} {filtered.length === 1 ? "specimen" : "specimens"}
                 </span>
               </div>
@@ -95,7 +92,7 @@ export default function HomePage() {
                     key={concept}
                     type="button"
                     onClick={() => filterState.setQuery(concept)}
-                    className="inline-flex h-7 items-center gap-1 px-2.5 rounded-md border border-[var(--border-default)] bg-[var(--background)] text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--accent)] hover:border-[var(--accent)] transition-colors cursor-pointer"
+                    className="inline-flex h-7 items-center gap-1 px-2.5 rounded-md border border-[var(--border-default)] bg-[var(--background)] text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--accent-text)] hover:border-[var(--accent)] transition-colors cursor-pointer"
                   >
                     <span>{concept}</span>
                     <ArrowRight className="h-3 w-3 opacity-60" strokeWidth={1.5} />
@@ -107,18 +104,16 @@ export default function HomePage() {
 
           {/* Filter Toolbar */}
           <div className="space-y-4">
-            <div className="flex items-baseline justify-between pb-3 border-b border-[var(--border)]">
-              <div className="flex items-baseline gap-3">
-                <h2 className="text-lg font-medium text-[var(--text-primary)]">
-                  {hasActiveFilters ? "Filtered specimens" : "All specimens"}
-                </h2>
-                <span className="font-mono text-xs tabular-nums text-[var(--text-muted)]">
-                  {filtered.length}
+            <div className="flex items-baseline justify-between gap-4 pb-4">
+              <h2 className="text-2xl sm:text-3xl font-semibold tracking-[-0.03em] text-[var(--text-primary)]">
+                {hasActiveFilters ? "Filtered" : "All resources"}{" "}
+                <span className="tabular-nums text-[var(--text-muted)]">{filtered.length}</span>
+              </h2>
+              {hasActiveFilters && (
+                <span className="hidden sm:block text-sm tabular-nums text-[var(--text-secondary)]">
+                  of {resources.length} in the archive
                 </span>
-              </div>
-              <span className="font-mono text-xs tabular-nums text-[var(--text-muted)] hidden sm:block">
-                {resources.length} total in archive
-              </span>
+              )}
             </div>
 
             <Filters
@@ -164,6 +159,8 @@ export default function HomePage() {
           />
         </div>
       </section>
+
+      {!hasActiveFilters && <CategoryTileGrid />}
 
       <Footer />
     </div>

@@ -8,16 +8,13 @@ export function Footer() {
   const { resources } = useResources();
 
   return (
-    <footer className="w-full border-t border-[var(--border-default)] bg-[var(--surface)] py-12 px-4 sm:px-6 lg:px-8 text-[var(--text-secondary)] font-sans">
+    <footer className="w-full border-t border-[var(--border)] bg-[var(--background)] py-12 px-4 sm:px-6 lg:px-8 text-[var(--text-secondary)] font-sans">
       <div className="mx-auto max-w-[1440px]">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8 pb-8 border-b border-[var(--border)]">
           {/* Brand & Purpose */}
           <div className="md:col-span-6 space-y-3">
             <div className="flex items-center gap-2.5">
-              <span className="flex h-6 w-6 items-center justify-center rounded-md bg-[var(--text-primary)] text-[var(--surface)] font-mono text-xs font-medium">
-                V
-              </span>
-              <h3 className="text-sm font-medium text-[var(--text-primary)]">
+              <h3 className="text-lg font-bold tracking-[-0.02em] text-[var(--text-primary)]">
                 Design Resource Vault
               </h3>
             </div>
@@ -34,7 +31,7 @@ export function Footer() {
 
           {/* Navigation */}
           <div className="md:col-span-3 space-y-2 text-sm">
-            <div className="text-xs font-medium text-[var(--text-muted)] mb-2">
+            <div className="text-sm font-bold text-[var(--text-primary)] mb-2">
               Archive
             </div>
             <ul className="space-y-2">
@@ -64,7 +61,7 @@ export function Footer() {
           {/* Creator */}
           <div className="md:col-span-3 space-y-3 text-sm">
             <div>
-              <div className="text-xs font-medium text-[var(--text-muted)] mb-1">
+              <div className="text-sm font-bold text-[var(--text-primary)] mb-1">
                 Creator
               </div>
               <div className="text-sm font-medium text-[var(--text-primary)]">

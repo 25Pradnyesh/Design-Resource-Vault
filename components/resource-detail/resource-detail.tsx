@@ -84,18 +84,28 @@ export function ResourceDetail({ resource }: ResourceDetailProps) {
     <div className="w-full flex-1 bg-[var(--background)] text-[var(--text-primary)] font-sans">
       <div className="mx-auto max-w-[1440px] py-8 sm:py-12 px-4 sm:px-6 lg:px-8 space-y-10">
         {/* Breadcrumb */}
-        <div className="flex items-center justify-between gap-4 text-xs text-[var(--text-muted)] border-b border-[var(--border)] pb-4">
+        <div className="flex items-center justify-between gap-4 text-sm text-[var(--text-muted)] border-b border-[var(--border)] pb-4">
           <Link
             href="/"
-            className="inline-flex items-center gap-1.5 text-[var(--text-secondary)] hover:text-[var(--accent)] transition-colors font-medium"
+            className="inline-flex items-center gap-1.5 text-[var(--text-secondary)] hover:text-[var(--accent-text)] transition-colors font-medium"
           >
             <ArrowLeft className="h-3.5 w-3.5" strokeWidth={1.5} />
             <span>Back to all resources</span>
           </Link>
 
           <div className="flex items-center gap-4">
-            <span className="font-mono tabular-nums hidden sm:inline">
-              Indexed {new Date(resource.createdAt).toLocaleDateString()}
+            {resource.featured && (
+              <span className="font-semibold text-[var(--accent-text)]">Featured</span>
+            )}
+            <span className="tabular-nums hidden sm:inline">
+              {/* fixed locale and zone so server and browser render the same text */}
+              Indexed{" "}
+              {new Date(resource.createdAt).toLocaleDateString("en-US", {
+                year: "numeric",
+                month: "short",
+                day: "numeric",
+                timeZone: "UTC",
+              })}
             </span>
             <button
               type="button"
@@ -115,19 +125,9 @@ export function ResourceDetail({ resource }: ResourceDetailProps) {
 
         {/* Header */}
         <div className="space-y-4">
-          <div className="flex flex-wrap items-center gap-3 font-mono text-xs text-[var(--text-muted)]">
-            <span>Specimen {resource.id}</span>
-            {resource.featured && (
-              <>
-                <span>·</span>
-                <span className="text-[var(--accent)] font-medium">Featured benchmark</span>
-              </>
-            )}
-          </div>
-
           <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-6">
             <div className="space-y-3 max-w-3xl">
-              <h1 className="text-3xl sm:text-5xl font-medium text-[var(--text-primary)] tracking-[-0.02em] leading-[1.08]">
+              <h1 className="text-[clamp(2.25rem,5vw,4rem)] font-semibold text-[var(--text-primary)] tracking-[-0.04em] leading-[0.95] text-balance">
                 {resource.name}
               </h1>
 
@@ -140,7 +140,7 @@ export function ResourceDetail({ resource }: ResourceDetailProps) {
                   href={resource.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="font-mono text-xs text-[var(--accent)] hover:underline inline-flex items-center gap-1"
+                  className="font-mono text-xs text-[var(--accent-text)] hover:underline inline-flex items-center gap-1"
                 >
                   <span>{domain}</span>
                   <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.5} />
@@ -154,16 +154,16 @@ export function ResourceDetail({ resource }: ResourceDetailProps) {
                 type="button"
                 onClick={() => toggleFavorite(resource.id)}
                 className={cn(
-                  "h-10 px-4 rounded-lg border text-xs font-medium inline-flex items-center gap-2 transition-colors duration-150 cursor-pointer",
+                  "h-11 px-4 border-2 text-sm font-semibold inline-flex items-center gap-2 transition-colors duration-150 cursor-pointer",
                   favorited
-                    ? "bg-[var(--accent-soft)] text-[var(--accent)] border-[var(--accent)]/40"
-                    : "bg-[var(--surface)] text-[var(--text-primary)] border-[var(--border-default)] hover:border-[var(--border-strong)]"
+                    ? "bg-[var(--accent)] text-white border-[var(--accent)]"
+                    : "bg-[var(--surface)] text-[var(--text-primary)] border-[var(--border-strong)] hover:bg-[var(--surface-muted)]"
                 )}
               >
                 <Star
                   className={cn(
                     "h-4 w-4",
-                    favorited ? "fill-[var(--accent)] text-[var(--accent)]" : "text-[var(--text-muted)]"
+                    favorited ? "fill-white text-white" : ""
                   )}
                   strokeWidth={1.5}
                 />
@@ -174,7 +174,7 @@ export function ResourceDetail({ resource }: ResourceDetailProps) {
                 href={resource.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="h-10 px-5 rounded-lg bg-[var(--text-primary)] hover:bg-[var(--accent)] text-[var(--surface)] text-xs font-medium inline-flex items-center gap-2 transition-colors duration-150"
+                className="h-11 px-5 rounded-full bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white text-sm font-semibold inline-flex items-center gap-2 transition-colors duration-150"
               >
                 <span>Visit website</span>
                 <ArrowUpRight className="h-4 w-4" strokeWidth={1.5} />
@@ -185,7 +185,7 @@ export function ResourceDetail({ resource }: ResourceDetailProps) {
                   <button
                     type="button"
                     onClick={() => setEditingResourceId(resource.id)}
-                    className="flex h-10 w-10 items-center justify-center rounded-lg border border-[var(--border-default)] bg-[var(--surface)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:border-[var(--border-strong)] transition-colors cursor-pointer"
+                    className="flex h-11 w-11 items-center justify-center rounded-xl border border-[var(--border-default)] bg-[var(--surface)] text-[var(--text-primary)] hover:bg-[var(--surface-muted)] transition-colors cursor-pointer"
                     title="Edit custom resource"
                     aria-label="Edit custom resource"
                   >
@@ -194,7 +194,7 @@ export function ResourceDetail({ resource }: ResourceDetailProps) {
                   <button
                     type="button"
                     onClick={handleDelete}
-                    className="flex h-10 items-center gap-2 px-3 rounded-lg border border-[var(--error)]/30 bg-[var(--surface)] text-xs font-medium text-[var(--error)] hover:bg-[var(--error)]/10 transition-colors cursor-pointer"
+                    className="flex h-11 items-center gap-2 px-3 border-2 border-[var(--error)] bg-[var(--surface)] text-sm font-semibold text-[var(--error)] hover:bg-[var(--error)] hover:text-white transition-colors cursor-pointer"
                     title="Delete permanently"
                     aria-label="Delete custom resource"
                   >
@@ -212,13 +212,13 @@ export function ResourceDetail({ resource }: ResourceDetailProps) {
 
           {/* Left: Preview + 4-Quadrant Spec Sheet */}
           <div className="lg:col-span-8 space-y-8">
-            <div className="w-full rounded-2xl overflow-hidden border border-[var(--border-default)] bg-[var(--surface)] p-2 shadow-[var(--card-shadow)]">
+            <div className="w-full overflow-hidden border-t border-[var(--border)] bg-[var(--surface)] pt-3">
               <ResourcePreview resource={resource} />
             </div>
 
             {/* 4-Quadrant Specifications Matrix */}
             <div className="space-y-4">
-              <h2 className="text-base font-medium text-[var(--text-primary)] border-b border-[var(--border)] pb-2">
+              <h2 className="text-2xl font-bold tracking-[-0.02em] text-[var(--text-primary)] border-b border-[var(--border)] pb-3">
                 Architectural specifications
               </h2>
 
@@ -226,10 +226,10 @@ export function ResourceDetail({ resource }: ResourceDetailProps) {
                 {quadrants.map(({ num, label, content }) => (
                   <div
                     key={label}
-                    className="p-5 rounded-2xl border border-[var(--border-default)] bg-[var(--surface)] space-y-2"
+                    className="py-4 border-b border-[var(--border)] space-y-2"
                   >
                     <div className="flex items-center justify-between text-xs font-medium">
-                      <span className="text-[var(--accent)]">{label}</span>
+                      <span className="text-base font-bold text-[var(--text-primary)]">{label}</span>
                       <span className="font-mono tabular-nums text-[var(--text-muted)]">{num}</span>
                     </div>
                     <p className="text-sm text-[var(--text-secondary)] leading-relaxed">
@@ -243,14 +243,14 @@ export function ResourceDetail({ resource }: ResourceDetailProps) {
 
           {/* Right: Taxonomy Metadata Sidebar */}
           <div className="lg:col-span-4 space-y-6">
-            <div className="p-5 rounded-2xl border border-[var(--border-default)] bg-[var(--surface)] space-y-5 shadow-[var(--card-shadow)]">
-              <div className="text-sm font-medium text-[var(--text-primary)] border-b border-[var(--border)] pb-3">
+            <div className="border-t border-[var(--border)] pt-4 space-y-6">
+              <div className="text-lg font-bold text-[var(--text-primary)]">
                 Taxonomy & engineering specs
               </div>
 
               {/* Categories */}
               <div className="space-y-2">
-                <div className="text-xs font-medium text-[var(--text-muted)] flex items-center gap-1.5">
+                <div className="text-sm font-semibold text-[var(--text-primary)] flex items-center gap-1.5">
                   <Layers className="h-3.5 w-3.5" strokeWidth={1.5} />
                   <span>Categories</span>
                 </div>
@@ -259,7 +259,7 @@ export function ResourceDetail({ resource }: ResourceDetailProps) {
                     <Link
                       key={c}
                       href={`/categories/${categoryMap[c]?.slug || c}`}
-                      className="px-2.5 py-1 rounded-md bg-[var(--background)] border border-[var(--border-default)] text-xs text-[var(--text-primary)] hover:border-[var(--accent)] hover:text-[var(--accent)] font-medium transition-colors"
+                      className="px-2.5 py-1 border border-[var(--border-strong)] text-sm text-[var(--text-primary)] hover:bg-[var(--accent)] hover:border-[var(--accent)] hover:text-white font-medium transition-colors"
                     >
                       {categoryMap[c]?.name || c}
                     </Link>
@@ -269,7 +269,7 @@ export function ResourceDetail({ resource }: ResourceDetailProps) {
 
               {/* Technologies */}
               <div className="space-y-2">
-                <div className="text-xs font-medium text-[var(--text-muted)] flex items-center gap-1.5">
+                <div className="text-sm font-semibold text-[var(--text-primary)] flex items-center gap-1.5">
                   <Code2 className="h-3.5 w-3.5" strokeWidth={1.5} />
                   <span>Technologies</span>
                 </div>
@@ -277,7 +277,7 @@ export function ResourceDetail({ resource }: ResourceDetailProps) {
                   {(resource.technologies || ["Standard web"]).map((t) => (
                     <span
                       key={t}
-                      className="px-2.5 py-1 rounded-md bg-[var(--surface-muted)] font-mono text-xs text-[var(--text-primary)]"
+                      className="px-2.5 py-1 bg-[var(--surface-muted)] font-mono text-xs text-[var(--text-primary)]"
                     >
                       {t}
                     </span>
@@ -287,7 +287,7 @@ export function ResourceDetail({ resource }: ResourceDetailProps) {
 
               {/* Visual Styles */}
               <div className="space-y-2">
-                <div className="text-xs font-medium text-[var(--text-muted)] flex items-center gap-1.5">
+                <div className="text-sm font-semibold text-[var(--text-primary)] flex items-center gap-1.5">
                   <Palette className="h-3.5 w-3.5" strokeWidth={1.5} />
                   <span>Visual & interaction styles</span>
                 </div>
@@ -295,7 +295,7 @@ export function ResourceDetail({ resource }: ResourceDetailProps) {
                   {(resource.styles || ["Contemporary"]).map((s) => (
                     <span
                       key={s}
-                      className="px-2.5 py-1 rounded-md bg-[var(--background)] border border-[var(--border)] text-xs text-[var(--text-secondary)]"
+                      className="px-2.5 py-1 border border-[var(--border)] text-sm text-[var(--text-secondary)]"
                     >
                       {s}
                     </span>

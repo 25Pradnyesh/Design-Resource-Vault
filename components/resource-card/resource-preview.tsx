@@ -82,7 +82,7 @@ function SpecimenBlueprint({
               <span className={dense ? "text-3xl font-medium tracking-tight" : "text-4xl font-medium tracking-tight"}>
                 Aa
               </span>
-              <span className="font-mono text-xs text-[var(--accent)]">400 / 500</span>
+              <span className="font-mono text-xs text-[var(--accent-text)]">400 / 500</span>
             </div>
             <div className="flex items-center gap-1.5">
               <span className="h-5 w-5 rounded bg-[var(--text-primary)]" />
@@ -135,7 +135,7 @@ function SpecimenBlueprint({
         <div className="relative w-full h-full bg-[var(--surface)] text-[var(--text-primary)] flex flex-col justify-between p-4 border border-[var(--border-default)] overflow-hidden">
           <div className="flex items-center justify-between text-[11px] font-mono text-[var(--text-muted)]">
             <span className="truncate">{categoryName}</span>
-            <span className="shrink-0 text-[var(--accent)]">{tech}</span>
+            <span className="shrink-0 text-[var(--accent-text)]">{tech}</span>
           </div>
 
           <div className="my-auto w-full max-w-[220px] mx-auto space-y-1.5 font-mono text-[11px]">
@@ -149,7 +149,7 @@ function SpecimenBlueprint({
             </div>
             <div className="flex items-center gap-2">
               <span className="text-[var(--text-muted)]">03</span>
-              <span className="truncate text-[var(--accent)]">{domain}</span>
+              <span className="truncate text-[var(--accent-text)]">{domain}</span>
             </div>
           </div>
 

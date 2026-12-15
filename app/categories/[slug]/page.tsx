@@ -63,37 +63,33 @@ export default function CategoryPage({
   return (
     <div className="w-full flex flex-col min-h-svh bg-[var(--background)] text-[var(--text-primary)] font-sans">
       {/* Category Header */}
-      <div className="w-full border-b border-[var(--border-default)] bg-[var(--surface)] py-8 px-4 sm:px-6 lg:px-8">
+      <div className="w-full border-b border-[var(--border)] bg-[var(--background)] pt-8 pb-10 px-4 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-[1440px]">
           <Link
             href="/"
-            className="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--accent)] transition-colors mb-4"
+            className="inline-flex items-center gap-1.5 text-sm font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors mb-8"
           >
             <ArrowLeft className="h-3.5 w-3.5" strokeWidth={1.5} />
             <span>Back to all resources</span>
           </Link>
 
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-6">
-            <div className="space-y-2 max-w-2xl">
-              <div className="flex items-center gap-2 text-xs font-mono text-[var(--text-muted)]">
-                <CategoryIcon id={category.id} size={16} className="text-[var(--accent)]" />
-                <span>{category.slug}</span>
-              </div>
-              <h1 className="text-2xl sm:text-4xl font-medium tracking-[-0.02em] text-[var(--text-primary)]">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6">
+            <div className="space-y-2 max-w-4xl">
+              <h1 className="text-[clamp(2.5rem,6vw,4.5rem)] font-semibold leading-[1] tracking-[-0.035em] text-[var(--text-primary)] text-balance">
                 {category.name}
               </h1>
-              <p className="text-sm text-[var(--text-secondary)] leading-relaxed">
+              <p className="text-base text-[var(--text-secondary)] leading-relaxed max-w-[60ch] pt-2">
                 {category.description}
               </p>
             </div>
 
             <div className="shrink-0">
-              <div className="border border-[var(--border-default)] bg-[var(--background)] px-4 py-3 rounded-xl">
-                <div className="text-xs text-[var(--text-muted)]">Resources</div>
-                <div className="text-2xl font-medium font-mono tabular-nums text-[var(--text-primary)] mt-0.5">
+              <p className="flex items-baseline gap-2">
+                <span className="text-5xl font-bold tabular-nums tracking-[-0.03em] text-[var(--accent-text)]">
                   {categoryResources.length}
-                </div>
-              </div>
+                </span>
+                <span className="text-sm text-[var(--text-secondary)]">resources</span>
+              </p>
             </div>
           </div>
         </div>
@@ -112,7 +108,7 @@ export default function CategoryPage({
               onChange={(e) => filterState.setQuery(e.target.value)}
               placeholder={`Search in ${category.name}`}
               aria-label={`Search within ${category.name}`}
-              className="w-full h-10 rounded-xl border border-[var(--border-default)] bg-[var(--surface)] pl-10 pr-4 text-sm text-[var(--text-primary)] outline-none placeholder:text-[var(--text-muted)] focus:border-[var(--accent)] focus:ring-2 focus:ring-[var(--ring)] transition-colors font-sans"
+              className="w-full h-10 rounded-xl border border-[var(--border-default)] bg-[var(--surface)] pl-10 pr-4 text-sm text-[var(--text-primary)] outline-none placeholder:text-[var(--text-muted)] font-sans"
             />
           </div>
 
@@ -163,7 +159,7 @@ export default function CategoryPage({
                     <CategoryIcon
                       id={relCat.id}
                       size={16}
-                      className="text-[var(--text-muted)] group-hover:text-[var(--accent)] transition-colors"
+                      className="text-[var(--text-muted)] group-hover:text-[var(--accent-text)] transition-colors"
                     />
                     <span className="text-sm font-medium text-[var(--text-primary)] truncate">
                       {relCat.name}

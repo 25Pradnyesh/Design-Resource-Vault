@@ -61,7 +61,7 @@ export function ResourceLedgerRow({
             <button
               type="button"
               onClick={() => setInspectResourceId(resource.id)}
-              className="text-left text-sm font-medium text-[var(--text-primary)] group-hover:text-[var(--accent)] truncate block focus-visible:ring-2 focus-visible:ring-[var(--accent)] rounded-sm hover:underline cursor-pointer"
+              className="text-left text-sm font-medium text-[var(--text-primary)] group-hover:text-[var(--accent-text)] truncate block focus-visible:ring-2 focus-visible:ring-[var(--accent)] rounded-sm hover:underline cursor-pointer"
             >
               {resource.name}
             </button>
@@ -105,13 +105,13 @@ export function ResourceLedgerRow({
           <button
             type="button"
             onClick={() => toggleFavorite(resource.id)}
-            className="flex h-7 w-7 items-center justify-center rounded-md hover:bg-[var(--surface-muted)] text-[var(--text-muted)] hover:text-[var(--accent)] transition-colors cursor-pointer"
+            className="flex h-7 w-7 items-center justify-center rounded-md hover:bg-[var(--surface-muted)] text-[var(--text-muted)] hover:text-[var(--accent-text)] transition-colors cursor-pointer"
             aria-label={favorited ? "Remove favorite" : "Add favorite"}
           >
             <Heart
               className={cn(
                 "h-3.5 w-3.5",
-                favorited ? "fill-[var(--accent)] text-[var(--accent)]" : "text-[var(--text-muted)]"
+                favorited ? "fill-[var(--accent)] text-[var(--accent-text)]" : "text-[var(--text-muted)]"
               )}
               strokeWidth={1.5}
             />
@@ -142,7 +142,7 @@ export function ResourceLedgerRow({
             href={resource.url}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex h-7 w-7 items-center justify-center rounded-md hover:bg-[var(--accent-soft)] text-[var(--text-muted)] hover:text-[var(--accent)] transition-colors"
+            className="flex h-7 w-7 items-center justify-center rounded-md hover:bg-[var(--accent-soft)] text-[var(--text-muted)] hover:text-[var(--accent-text)] transition-colors"
             title={`Visit ${domain}`}
           >
             <ArrowUpRight className="h-4 w-4" strokeWidth={1.5} />

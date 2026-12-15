@@ -86,7 +86,7 @@ export function ResourceGrid({
   // View 2: Compact Dense Grid (4 to 6 columns)
   if (activeViewMode === "dense") {
     return (
-      <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6 gap-4">
+      <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6 gap-3">
         {resources.map((resource, index) => (
           <ResourceCard
             key={resource.id}
@@ -103,7 +103,7 @@ export function ResourceGrid({
 
   // View 3: Visual Gallery Mode (Default, 1 to 3 columns on desktop)
   return (
-    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3">
       {resources.map((resource, index) => (
         <ResourceCard
           key={resource.id}

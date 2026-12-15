@@ -58,7 +58,7 @@ export function QuickInspectDrawer() {
         {/* Drawer Header */}
         <div className="flex items-center justify-between px-6 py-4 border-b border-[var(--border)] bg-[var(--background)]">
           <div className="flex items-center gap-2 font-mono text-xs text-[var(--text-muted)]">
-            <span className="text-[var(--accent)]">Dossier</span>
+            <span className="text-[var(--accent-text)]">Dossier</span>
             <span>/</span>
             <span className="truncate max-w-[220px]">{resource.id}</span>
           </div>
@@ -68,13 +68,13 @@ export function QuickInspectDrawer() {
             <button
               type="button"
               onClick={() => toggleFavorite(resource.id)}
-              className="flex h-8 w-8 items-center justify-center rounded-lg hover:bg-[var(--surface-muted)] text-[var(--text-muted)] hover:text-[var(--accent)] transition-colors cursor-pointer"
+              className="flex h-8 w-8 items-center justify-center rounded-lg hover:bg-[var(--surface-muted)] text-[var(--text-muted)] hover:text-[var(--accent-text)] transition-colors cursor-pointer"
               aria-label={favorited ? "Remove favorite" : "Add favorite"}
             >
               <Heart
                 className={cn(
                   "h-4 w-4",
-                  favorited ? "fill-[var(--accent)] text-[var(--accent)]" : "text-[var(--text-muted)]"
+                  favorited ? "fill-[var(--accent)] text-[var(--accent-text)]" : "text-[var(--text-muted)]"
                 )}
                 strokeWidth={1.5}
               />
@@ -109,7 +109,7 @@ export function QuickInspectDrawer() {
                   href={resource.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="font-mono text-xs text-[var(--accent)] hover:underline inline-flex items-center gap-1 mt-1"
+                  className="font-mono text-xs text-[var(--accent-text)] hover:underline inline-flex items-center gap-1 mt-1"
                 >
                   <span>{domain}</span>
                   <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.5} />
@@ -120,7 +120,7 @@ export function QuickInspectDrawer() {
                 href={resource.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="h-9 px-3.5 rounded-lg bg-[var(--text-primary)] hover:bg-[var(--accent)] text-[var(--surface)] text-xs font-medium inline-flex items-center gap-1.5 transition-colors duration-150 shrink-0"
+                className="h-9 px-3.5 rounded-lg bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white text-xs font-medium inline-flex items-center gap-1.5 transition-colors duration-150 shrink-0"
               >
                 <span>Visit</span>
                 <ExternalLink className="h-3.5 w-3.5" strokeWidth={1.5} />
@@ -183,7 +183,7 @@ export function QuickInspectDrawer() {
                   className="p-4 rounded-xl border border-[var(--border)] bg-[var(--background)] space-y-1.5"
                 >
                   <div className="flex items-center justify-between text-xs font-medium">
-                    <span className="text-[var(--accent)]">{label}</span>
+                    <span className="text-[var(--accent-text)]">{label}</span>
                     <span className="font-mono tabular-nums text-[var(--text-muted)]">{num}</span>
                   </div>
                   <p className="text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed">
@@ -200,7 +200,7 @@ export function QuickInspectDrawer() {
           <Link
             href={`/resources/${resource.slug}`}
             onClick={() => setInspectResourceId(null)}
-            className="text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--accent)] hover:underline underline-offset-2"
+            className="text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--accent-text)] hover:underline underline-offset-2"
           >
             Open full dossier →
           </Link>

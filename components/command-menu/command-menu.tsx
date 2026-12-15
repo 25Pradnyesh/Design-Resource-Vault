@@ -145,7 +145,7 @@ export function CommandMenu() {
                 key={c}
                 type="button"
                 onClick={() => setQuery(c)}
-                className="px-2 py-0.5 rounded-md border border-[var(--border-default)] bg-[var(--surface)] text-[var(--text-primary)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors cursor-pointer"
+                className="px-2 py-0.5 rounded-md border border-[var(--border-default)] bg-[var(--surface)] text-[var(--text-primary)] hover:border-[var(--accent)] hover:text-[var(--accent-text)] transition-colors cursor-pointer"
               >
                 {c}
               </button>
@@ -193,7 +193,7 @@ export function CommandMenu() {
                   <ArrowRight
                     className={cn(
                       "h-4 w-4 shrink-0 transition-colors",
-                      isSelected ? "text-[var(--accent)]" : "text-[var(--text-muted)]"
+                      isSelected ? "text-[var(--accent-text)]" : "text-[var(--text-muted)]"
                     )}
                     strokeWidth={1.5}
                   />

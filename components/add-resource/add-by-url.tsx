@@ -125,7 +125,7 @@ export function AddByUrlModal() {
           {(draft.status === "fetching" || draft.status === "analyzing") && (
             <div className="rounded-xl border border-[var(--border)] bg-[var(--background)] p-6 text-center">
               <Loader2
-                className="h-5 w-5 animate-spin mx-auto mb-2 text-[var(--accent)]"
+                className="h-5 w-5 animate-spin mx-auto mb-2 text-[var(--accent-text)]"
                 strokeWidth={1.5}
               />
               <p className="text-xs text-[var(--text-muted)]">

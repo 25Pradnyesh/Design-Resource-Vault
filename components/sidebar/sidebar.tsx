@@ -44,7 +44,7 @@ export function Sidebar({ mobile = false }: SidebarProps) {
           className="flex items-center gap-2.5 rounded-md focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
           onClick={() => setSidebarOpen(false)}
         >
-          <span className="flex h-6 w-6 items-center justify-center rounded-md bg-[var(--text-primary)] text-[var(--surface)] font-mono text-xs font-medium">
+          <span className="flex h-6 w-6 items-center justify-center rounded-md bg-[var(--accent)] text-white font-mono text-xs font-medium">
             V
           </span>
           <span className="text-sm font-medium text-[var(--text-primary)]">Design Resource Vault</span>
@@ -79,7 +79,7 @@ export function Sidebar({ mobile = false }: SidebarProps) {
               )}
             >
               <Icon
-                className={cn("h-4 w-4 shrink-0", active ? "text-[var(--accent)]" : "text-[var(--text-muted)]")}
+                className={cn("h-4 w-4 shrink-0", active ? "text-[var(--accent-text)]" : "text-[var(--text-muted)]")}
                 strokeWidth={1.5}
               />
               <span className="flex-1 truncate">{label}</span>
@@ -114,7 +114,7 @@ export function Sidebar({ mobile = false }: SidebarProps) {
                     className={cn(
                       "flex h-8 items-center justify-between gap-2 px-2.5 rounded-lg text-xs transition-colors duration-150",
                       active
-                        ? "bg-[var(--accent-soft)] text-[var(--accent)] font-medium"
+                        ? "bg-[var(--accent-soft)] text-[var(--accent-text)] font-medium"
                         : "text-[var(--text-secondary)] hover:bg-[var(--surface-muted)] hover:text-[var(--text-primary)]"
                     )}
                   >
@@ -122,7 +122,7 @@ export function Sidebar({ mobile = false }: SidebarProps) {
                     <span
                       className={cn(
                         "font-mono text-xs tabular-nums shrink-0",
-                        active ? "text-[var(--accent)]" : "text-[var(--text-muted)]"
+                        active ? "text-[var(--accent-text)]" : "text-[var(--text-muted)]"
                       )}
                     >
                       {count}

@@ -1,13 +1,13 @@
 import type { Metadata, Viewport } from "next";
 import { SITE_URL } from "@/lib/utils";
-import { Inter, JetBrains_Mono } from "next/font/google";
+import { Geist, JetBrains_Mono } from "next/font/google";
 import { Providers } from "./providers";
 import { AppShell } from "@/components/layout/app-shell";
 import "./globals.css";
 
-const inter = Inter({
+const geist = Geist({
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
+  weight: ["400", "500", "600", "700"],
   variable: "--font-sans",
   display: "swap",
 });
@@ -20,8 +20,8 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const viewport: Viewport = {
-  themeColor: "#F7F4EE",
-  colorScheme: "light",
+  themeColor: "#09090B",
+  colorScheme: "dark",
 };
 
 export const metadata: Metadata = {
@@ -83,7 +83,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${inter.variable} ${jetbrainsMono.variable}`}>
+    <html lang="en" className={`${geist.variable} ${jetbrainsMono.variable}`}>
       <body className="font-sans antialiased bg-[var(--background)] text-[var(--text-primary)] min-h-svh flex flex-col selection:bg-[var(--accent)] selection:text-white">
         <Providers>
           <AppShell>{children}</AppShell>

@@ -42,13 +42,13 @@ export function ActiveFilterChips({
       {/* Removable Active Search Query Chip */}
       {hasQuery && (
         <div className="inline-flex h-7 items-center gap-1.5 pl-2.5 pr-1 rounded-md border border-[var(--accent)]/30 bg-[var(--accent-soft)] text-[var(--text-primary)] text-xs font-medium">
-          <span className="font-mono text-[11px] text-[var(--accent)]">Query:</span>
+          <span className="font-mono text-[11px] text-[var(--accent-text)]">Query:</span>
           <span className="truncate max-w-[200px] sm:max-w-none">&ldquo;{activeQuery}&rdquo;</span>
           {onClearQuery && (
             <button
               type="button"
               onClick={onClearQuery}
-              className="flex h-5 w-5 rounded items-center justify-center text-[var(--accent)] hover:bg-[var(--accent)]/15 transition-colors cursor-pointer"
+              className="flex h-5 w-5 rounded items-center justify-center text-[var(--accent-text)] hover:bg-[var(--accent)]/15 transition-colors cursor-pointer"
               title="Clear search query"
               aria-label="Clear search query"
             >

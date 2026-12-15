@@ -23,25 +23,20 @@ export default function FavoritesPage() {
 
   return (
     <div className="w-full flex flex-col min-h-svh bg-[var(--background)] text-[var(--text-primary)] font-sans">
-      <div className="w-full border-b border-[var(--border-default)] bg-[var(--surface)] py-8 px-4 sm:px-6 lg:px-8">
+      <div className="w-full border-b border-[var(--border)] bg-[var(--background)] pt-8 pb-10 px-4 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-[1440px]">
           <Link
             href="/"
-            className="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--accent)] transition-colors mb-4"
+            className="inline-flex items-center gap-1.5 text-sm font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors mb-8"
           >
             <ArrowLeft className="h-3.5 w-3.5" strokeWidth={1.5} />
             <span>Back to all resources</span>
           </Link>
 
-          <div className="flex items-center gap-2 text-xs font-mono text-[var(--text-muted)] mb-2">
-            <Star className="h-3.5 w-3.5 fill-[var(--accent)] text-[var(--accent)]" strokeWidth={1.5} />
-            <span>Saved collection</span>
-          </div>
-
-          <h1 className="text-2xl sm:text-4xl font-medium tracking-[-0.02em] text-[var(--text-primary)]">
+          <h1 className="text-[clamp(2.5rem,6vw,4.5rem)] font-semibold leading-[1] tracking-[-0.035em] text-[var(--text-primary)] text-balance">
             Favorites
           </h1>
-          <p className="text-sm text-[var(--text-secondary)] mt-1">
+          <p className="text-base text-[var(--text-secondary)] mt-4 tabular-nums">
             {resources.length} {resources.length === 1 ? "resource" : "resources"} saved to your reference library.
           </p>
         </div>
